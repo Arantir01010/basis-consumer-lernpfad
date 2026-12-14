@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basis-Consumer Netzwerk-AFOs</title>
+<meta name="claude:search" content="Interaktive Lernanwendung zu den Netzwerk-Anforderungen des gematik Basis-Consumers: sechs Gutachten-AFOs mit 3D-Netzsimulation, Grundlagenmodule zu IPv4-Header, Subnetzen und NAT, Routing, Firewall, ICMP, DNS, Zeit und TLS mit kleinen Rechnern, dazu ein filterbarer Katalog aller Netz-AFOs aus Anbieter- und Produkttypsteckbrief und Quizfragen. Ähnlich einem Lernmodul oder Netzwerk-Simulator für Informatik.">
+<style>
+:root{color-scheme:light dark;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",system-ui,sans-serif;--ft:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;--fm:"SF Mono",ui-monospace,Menlo,Consolas,monospace;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);--line:light-dark(#d2d2d7,#38383a);--panel:light-dark(#f5f5f7,#1c1c1e);--panel2:light-dark(#e8e8ed,#2c2c2e);--blue:light-dark(#0071e3,#0a84ff);--mag:light-dark(#ff3b30,#ff453a);--magt:light-dark(#d70015,#ff6961);--cyan:light-dark(#34c759,#30d158);--amb:light-dark(#ff9500,#ff9f0a);--okt:light-dark(#248a3d,#30d158);--sh1:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.06);--sh2:0 2px 8px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ft);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:20px;margin-top:1.6em}
+p{margin:0 0 .85em;max-width:70ch}
+ul,ol{max-width:70ch;padding-left:22px}
+li{margin-bottom:5px}
+a{color:inherit}
+code,.mono{font-family:var(--fm);font-size:.9em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.5}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+
+/* Kopf */
+header{background:var(--blue);color:#fff;padding:28px max(4vw,16px) 22px}
+header .in{max-width:1320px;margin:0 auto}
+header p{color:#6e6e73;font-size:17px;margin:0}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.kpis div{display:flex;align-items:baseline;gap:8px}
+.kpis b{font:700 32px/1 var(--fd)}
+.kpis span{color:#6e6e73;font-size:14px;max-width:16ch;line-height:1.3}
+
+/* Gerüst */
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:28px max(4vw,16px) 56px}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12px}}
+nav.side{position:sticky;top:16px;align-self:start;font-size:15px}
+nav.side h4{font:700 13px/1.2 var(--ft);color:var(--mut);margin:18px 0 6px}
+nav.side h4:first-child{margin-top:0}
+nav.side a{display:flex;gap:8px;align-items:center;text-decoration:none;padding:7px 10px;border-radius:8px;min-height:40px;line-height:1.25}
+nav.side a:hover{background:var(--panel)}
+nav.side a[aria-current=true]{background:var(--blue);color:#fff}
+nav.side a small{font-family:var(--fm);font-size:12px;color:var(--mut)}
+nav.side a[aria-current=true] small{color:rgba(255,255,255,.75)}
+@media(max-width:960px){nav.side{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--line)}nav.side h4{display:none}nav.side a{flex:none;border:1px solid var(--line);white-space:nowrap}}
+main{min-height:60vh}
+
+/* Bausteine */
+.eyebrow{font-family:var(--fm);color:var(--magt);font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.chip{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--panel2);line-height:1.3}
+.chip.a{background:var(--blue);color:#fff}
+.chip.h{background:light-dark(#ffe5e3,#3a1512);color:light-dark(#a1150c,#ffd6d3)}
+.memo{background:var(--blue);color:#fff;border-radius:12px;padding:16px 20px;font:500 20px/1.35 var(--fd);margin:0 0 20px;max-width:70ch}
+blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid var(--mag);background:var(--panel);border-radius:0 8px 8px 0;max-width:70ch}
+blockquote p{margin:0}
+.src{font-size:13px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:12px 0}
+.card{background:var(--panel);border-radius:12px;padding:16px}
+.card h3{margin-top:0;font-size:17px}
+.card p{font-size:15px;margin:0}
+.card a{font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;background:var(--panel);border-radius:10px;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/26px var(--fd);text-align:center}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.pager a small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.pager a{flex-direction:column;align-items:flex-start!important;justify-content:center;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td code{white-space:nowrap}
+.ok{color:light-dark(#248a3d,#34c759);font-weight:700}
+.no{color:var(--magt);font-weight:700}
+.tool{background:var(--panel);border-radius:12px;padding:16px;margin:14px 0;max-width:760px}
+.tool h3{margin-top:0;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
+.tool input,.tool select{font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.btn{min-height:44px;border-radius:8px;border:0;padding:10px 16px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.out{margin-top:12px;font-family:var(--fm);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Labor (3D) */
+.lab{background:var(--blue);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;color:#fff;margin:8px 0 10px}
+@media(max-width:1100px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(56vh,470px);min-height:320px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#3a3a3c,#1d1d1f);touch-action:none;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.nl{position:absolute;transform:translate(-50%,-100%);font-size:13px;line-height:1.2;white-space:nowrap;color:#fff;background:rgba(28,28,30,.82);padding:3px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
+.nl small{display:block;color:#aeaeb2;font-size:11px}
+.pl{position:absolute;transform:translate(-50%,-150%);font-size:12px;white-space:nowrap;padding:2px 6px;border-radius:4px;background:var(--cyan);color:#1d1d1f;font-weight:700}
+.pl.d{background:var(--mag);color:#fff}.pl.l{background:var(--amb);color:#1d1d1f}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#b9c6ea}
+.toast{position:absolute;right:12px;top:12px;max-width:min(320px,70%);background:rgba(255,59,48,.95);color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}.toast.ok{background:rgba(52,199,89,.95);color:#1d1d1f}
+.nogl{position:absolute;left:12px;right:12px;bottom:40px;color:#fff;font-size:14px}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.ctrl p{color:#6e6e73;font-size:15px;margin:0}
+.ctrl h3{color:#fff;margin:0;font-size:18px}
+.btns{display:flex;flex-direction:column;gap:7px}
+.btns button{min-height:44px;border-radius:8px;border:0;padding:9px 12px;background:#fff;color:var(--blue);font-weight:500;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer}
+.btns button:hover{background:#e6ecfb}
+.btns i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--cyan)}
+.btns i.d{background:var(--mag)}.btns i.l{background:var(--amb)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#6e6e73}
+.leg span{display:inline-flex;gap:6px;align-items:center}
+.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rt{font-family:var(--fm);font-size:12.5px;background:#1d1d1f;color:#cfe0ff;border-radius:8px;padding:10px;overflow-x:auto;white-space:pre}
+.tester{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tester label{font-size:13px;color:#6e6e73;display:flex;flex-direction:column;gap:3px}
+.tester select,.tester input{font-size:16px;min-height:44px;border-radius:8px;border:1px solid #3a5190;background:#1d1d1f;color:#fff;padding:6px 8px}
+.tester button{grid-column:1/-1;min-height:44px;border-radius:8px;border:0;background:var(--mag);color:#fff;font-weight:700;cursor:pointer}
+.verdict{grid-column:1/-1;font-size:14px;background:#1d1d1f;border-radius:8px;padding:10px}
+.logb{background:#1d1d1f;border-radius:8px;padding:10px;font-family:var(--fm);font-size:12.5px;color:#ffe1b3;max-height:150px;overflow:auto}
+.logb div{padding:2px 0;border-bottom:1px solid #2c2c2e;overflow-wrap:anywhere}
+.logb .e{color:#8090b8}
+.sm{font-size:13px;color:#aeaeb2}
+
+/* IPv4-Header */
+.hdr{display:grid;grid-template-columns:repeat(32,minmax(18px,1fr));gap:2px;min-width:620px;margin:6px 0}
+.hdr button{min-height:46px;border:0;border-radius:4px;background:var(--panel2);color:var(--ink);font-size:13px;line-height:1.15;padding:4px 2px;cursor:pointer;text-align:center}
+.hdr button.hot{background:light-dark(#ffe5e3,#3a1512);color:light-dark(#a1150c,#ffd6d3);font-weight:700}
+.hdr button[aria-pressed=true]{outline:3px solid var(--mag);outline-offset:-3px}
+.bits{display:grid;grid-template-columns:repeat(32,minmax(18px,1fr));min-width:620px;font:11px var(--fm);color:var(--mut)}
+.bits span{text-align:center}
+.fieldinfo{background:var(--panel);border-radius:10px;padding:14px;margin-top:10px;max-width:760px;min-height:96px}
+.fieldinfo h4{margin:0 0 4px;font:700 17px var(--fd)}
+
+/* Schichten */
+.layers{display:flex;flex-direction:column;gap:6px;max-width:760px;margin:10px 0}
+.layers div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 14px}
+.layers b{font-family:var(--fd)}
+.layers span{font-size:14px;color:var(--mut)}
+.layers em{font-style:normal;display:inline-block;font:12px var(--fm);background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;margin:2px 4px 2px 0}
+.layers div.hot{background:light-dark(#ffe5e3,#2a1614)}
+@media(max-width:560px){.layers div{grid-template-columns:minmax(0,1fr)}}
+
+/* Balken */
+.bars{max-width:760px;margin:12px 0}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--blue)}
+.bar i.h{background:var(--mag)}
+.bar b{text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 40px}.bar i{grid-column:1/-1;grid-row:2}}
+
+/* Katalog */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;align-items:center}
+.filters button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.filters input{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;font-size:16px;flex:1 1 200px}
+#kt td:first-child{font-family:var(--fm);font-size:13px;white-space:nowrap}
+#kt tr.core td{background:light-dark(#fff4f3,#1c0b18)}
+#kt a{font-weight:700}
+
+/* Quiz */
+.quiz .q{margin-bottom:18px;max-width:70ch}
+.quiz .q p{font-weight:700;margin-bottom:6px}
+.quiz button{display:block;width:100%;margin-bottom:6px;min-height:44px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;text-align:left;padding:8px 12px;cursor:pointer}
+.quiz button.r{background:#e4f6e8;border-color:var(--cyan);color:#1d1d1f}
+.quiz button.w{background:#ffe5e3;border-color:var(--mag);color:#5a0626}
+.quiz .ex{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:18px max(4vw,16px) 32px}
+footer .in{max-width:1320px;margin:0 auto}
+footer p{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* Sequenz-Simulator */
+.sim{background:var(--panel);border-radius:12px;padding:14px;margin:10px 0 18px}
+.simbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.simbar label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
+.simbar select{font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+svg.seq{display:block;width:100%;min-width:600px;height:auto}
+svg.seq .act rect{fill:var(--blue)}
+svg.seq .act text{fill:#fff;font:600 13px var(--ft)}
+svg.seq .life{stroke:var(--line);stroke-width:2;stroke-dasharray:4 5}
+svg.seq text.lb{font:500 13px var(--ft);fill:var(--ink)}
+svg.seq .m{stroke-width:2.2;fill:none}
+svg.seq .ok{stroke:light-dark(#248a3d,#34c759)}
+svg.seq .back{stroke:light-dark(#248a3d,#34c759);stroke-dasharray:6 4}
+svg.seq .drop{stroke:var(--mag)}
+svg.seq .warn{stroke:#e08a00}
+svg.seq .x{stroke:var(--mag);stroke-width:3}
+svg.seq .nt rect{fill:light-dark(#fff6e5,#2b2410);stroke:#e0a400}
+svg.seq .nt text{font:13px var(--ft);fill:var(--ink)}
+svg.seq .cur .m{stroke-width:3.4}
+svg.seq .cur text.lb{font-weight:700}
+svg.seq .cur line.m:not(.back){stroke-dasharray:400;animation:draw .5s ease-out}
+@keyframes draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.simstate{background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:10px;min-height:70px;border-left:4px solid var(--blue)}
+.simstate p{margin:0}
+.simstate .pk{font-family:var(--fm);font-size:13px;margin-top:6px;white-space:pre-wrap;color:var(--mut)}
+.simctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.simctl button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+.simctl button.pri{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.simctl span{font-size:14px;color:var(--mut);margin-left:auto}
+.simtitle{font:700 17px var(--fd);margin:0 0 4px}
+/* Prüfstand */
+.pipe{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-width:760px}
+.pipe div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:9px 12px;border:1px solid var(--line);opacity:.45}
+.pipe div.on{opacity:1}
+.pipe div.pass{border-color:light-dark(#248a3d,#34c759)}
+.pipe div.fail{border-color:var(--mag);background:light-dark(#fff4f3,#2a1614)}
+.pipe b{font-family:var(--fm);font-size:12px;color:var(--mut)}
+.pipe i{font-style:normal;font-weight:700;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-size:14px}
+.pipe .pass i{background:light-dark(#e4f6e8,#0d3a4a)}
+.pipe .fail i{background:var(--mag);color:#fff}
+.verd{margin-top:12px;font:700 18px var(--fd);max-width:760px}
+/* Karte und Matrix */
+.map{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) minmax(0,.8fr);gap:10px;margin:12px 0 8px}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}}
+.zone{border-radius:12px;padding:12px}
+.zone h3{margin:0 0 8px;font-size:16px}
+.zone.l{background:light-dark(#e3f6fc,#0b2a36)}
+.zone.r{background:light-dark(#fff0ee,#2a0f1c)}
+.zone.c{background:var(--blue);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+.zone.c>h3{grid-column:1/-1;color:#fff}
+.fw{background:var(--mag);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:110px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.mod{background:#14306e;border-radius:8px;padding:8px 10px}
+.mod b{display:block;font-size:14px;margin-bottom:4px}
+.zone .it{font-size:14px;margin-bottom:6px}
+@media(max-width:760px){.zone.c{grid-template-columns:minmax(0,1fr)}.fw{max-width:none;flex-direction:row;flex-wrap:wrap}}
+a.af{display:inline-block;font:12px/1.3 var(--fm);text-decoration:none;border-radius:4px;padding:2px 5px;margin:2px 3px 2px 0;background:#8e8e93;color:#fff}
+a.af.s{background:var(--mag);color:#fff;outline:1px solid #fff}
+a.af.e{background:#34c759;color:#1d1d1f}
+.mtx td{min-width:120px}
+.mtx td b{font:700 20px var(--fd);display:block}
+.mtx td.z{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0 14px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.frules{display:flex;flex-direction:column;gap:6px;max-width:760px}
+.frules div{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:var(--fm);font-size:13px}
+.frules div.off span{opacity:.45;text-decoration:line-through}
+.frules button{min-width:44px;min-height:40px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}svg.seq .cur line.m{animation:none}}
+
+/* Stufen, Fortschritt, Module */
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:560px}
+.prog .bar{flex:1;height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amb));border-radius:999px;transition:width .4s}
+.prog span{font-size:14px;color:#6e6e73;white-space:nowrap}
+nav.side a.home{font-weight:700;margin-bottom:6px}
+nav.side h4{display:flex;align-items:center;gap:8px}
+nav.side h4 .ln{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--fd)}
+nav.side h4 .ln.full{background:var(--cyan);color:#1d1d1f}
+nav.side a .ck{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:11px;font-weight:700;line-height:1}
+nav.side a.done .ck{background:var(--cyan);border-color:var(--cyan);color:#1d1d1f}
+nav.side a[aria-current=true] .ck{border-color:rgba(255,255,255,.75)}
+.lvhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:13px}
+.lvhead>*{border-radius:999px;padding:4px 10px;background:var(--panel2);line-height:1.3}
+.lvhead .lvb{background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.lvhead .dn{background:var(--cyan);color:#1d1d1f;font-weight:700}
+.goals{border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:6px 0 22px;max-width:760px;background:var(--bg)}
+.goals h3{margin:0 0 6px;font-size:16px}
+.goals ul{margin:0 0 4px}
+.goals .pre{font-size:14px;color:var(--mut);margin:8px 0 0}
+.goals .pre a{color:var(--ink);font-weight:700}
+.donebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 0;padding:16px;border-radius:12px;background:var(--panel)}
+.donebar p{margin:0;font-size:15px}
+.btn.on{background:var(--cyan);color:#1d1d1f}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;background:var(--panel);border-radius:14px;padding:20px 22px;margin-bottom:22px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{margin:0}
+.hero .btn{text-decoration:none;display:inline-flex;align-items:center}
+.stairs{display:grid;gap:14px;margin:12px 0 26px}
+.lvcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--panel);border-radius:14px;padding:16px 18px;border-left:6px solid var(--blue)}
+.lvcard.full{border-left-color:var(--cyan)}
+.lvcard .num{font:800 40px/1 var(--fd);color:var(--magt)}
+.lvcard h3{margin:0 0 4px;font-size:19px}
+.lvcard p{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.lvcard .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lvcard .mods a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;min-height:34px;display:inline-flex;align-items:center;gap:6px}
+.lvcard .mods a.done{border-color:var(--cyan)}
+.lvcard .mods a.done::before{content:"✓";font-weight:700;color:light-dark(#248a3d,#34c759)}
+.mbar{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;max-width:420px}
+.mbar i{display:block;height:100%;background:var(--cyan)}
+.bits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bits button{width:58px;min-height:64px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bits button b{font:700 24px/1 var(--fm)}
+.bits button small{font-size:11px;color:var(--mut)}
+.bits button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.bits button[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.pkts{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.pkts i{display:block;height:22px;border-radius:3px;background:var(--cyan);position:relative;overflow:hidden}
+.pkts i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--h);background:var(--mag)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.analog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.analog div{background:var(--panel);border-radius:12px;padding:14px;border-top:4px solid var(--cyan)}
+.analog div:nth-child(2){border-top-color:var(--amb)}.analog div:nth-child(3){border-top-color:var(--mag)}
+.analog b{display:block;font-family:var(--fd);font-size:17px;margin-bottom:4px}
+.analog p{font-size:15px;margin:0}
+
+/* Apple-Stil: ruhige Flächen, Systemschrift, eine Akzentfarbe */
+body{font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin-bottom:.55em}
+h3{font-size:21px}
+header{background:var(--bg);color:var(--ink);padding:56px max(4vw,16px) 34px;border-bottom:1px solid var(--line)}
+header p{color:var(--mut);font-size:21px;line-height:1.4;max-width:46ch;letter-spacing:-.015em}
+.kpis{gap:14px;margin-top:28px}
+.kpis div{background:var(--panel);border-radius:16px;padding:14px 18px;flex-direction:column;align-items:flex-start;gap:4px;min-width:150px}
+.kpis b{font-weight:600;font-size:34px;color:var(--ink)}
+.kpis span{color:var(--mut)}
+.prog .bar{background:var(--panel2);height:6px}
+.prog .bar i{background:var(--blue)}
+.prog span{color:var(--mut)}
+.wrap{gap:48px;padding-top:36px}
+nav.side{font-size:15px}
+nav.side a{border-radius:10px}
+nav.side a:hover{background:var(--panel)}
+nav.side a[aria-current=true]{background:var(--blue);color:#fff}
+nav.side h4{color:var(--mut);font-weight:600;letter-spacing:0;text-transform:none}
+nav.side h4 .ln{background:var(--panel2);color:var(--ink)}
+nav.side h4 .ln.full{background:var(--cyan);color:#fff}
+nav.side a.done .ck{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.memo{background:var(--panel);color:var(--ink);border-radius:18px;padding:20px 24px;font:500 21px/1.4 var(--fd);letter-spacing:-.015em}
+.card,.tool,.lvcard,.hero,.donebar,.analog div{border-radius:18px}
+.tool{box-shadow:none;border:1px solid var(--line);background:var(--bg)}
+.btn{border-radius:980px;padding:11px 22px;font-weight:500;background:var(--blue)}
+.btn:hover{filter:brightness(1.08)}
+.btn.on{background:var(--cyan);color:#fff}
+.lvcard{border-left:0;background:var(--panel);box-shadow:none}
+.lvcard .num{color:var(--mut);font-weight:600}
+.lvcard.full .num{color:var(--okt)}
+.lvcard .mods a{border-color:transparent;background:var(--bg);box-shadow:var(--sh1)}
+.lvcard .mods a.done{border-color:var(--cyan)}
+.lvcard .mods a.done::before{color:var(--okt)}
+.mbar i{background:var(--blue)}
+.lvhead .lvb{background:var(--blue)}
+.lvhead .dn{background:var(--cyan);color:#fff}
+.goals{border:0;border-radius:18px;background:var(--panel);border-left:0}
+.goals h3{font-size:17px}
+.analog div{border-top:0;box-shadow:inset 0 3px 0 var(--blue)}
+.analog div:nth-child(2){box-shadow:inset 0 3px 0 var(--amb)}.analog div:nth-child(3){box-shadow:inset 0 3px 0 var(--mag)}
+.lab{background:#1d1d1f;border-radius:22px}
+.stage{border-radius:14px}
+.btns button{color:#1d1d1f}
+.chip{background:var(--panel2);color:var(--ink)}
+.chip.a{background:var(--blue);color:#fff}
+.chip.h{background:var(--panel2);color:var(--ink)}
+blockquote{border-left:3px solid var(--line);background:transparent;padding:6px 16px}
+.steps li{border-radius:14px}
+.pager a{border-radius:14px}
+.ok{color:var(--okt)}
+.quiz button{border-radius:12px}
+.quiz button.r{background:light-dark(#e4f6e8,#0f2e18);border-color:var(--cyan);color:var(--ink)}
+footer{background:var(--panel);border-top:0}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+nav.side a,.lvcard .mods a,.pager a,.lvhead a{color:inherit}
+nav.side a[aria-current=true]{color:#fff}
+.hero{background:var(--panel)}
+.eyebrow{color:var(--mut);letter-spacing:.02em}
+.timeline{list-style:none;padding:0;margin:14px 0;max-width:760px;position:relative}
+.timeline li{position:relative;padding:0 0 18px 34px}
+.timeline li::before{content:"";position:absolute;left:8px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.timeline li::after{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+.timeline b{display:block}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="in">
+  <h1>Basis-Consumer.<br>Netzwerk verstehen.</h1>
+  <p>Ein Lernpfad in sieben Stufen: von Bits und Paketen über den Basis-Consumer und seine Zulassung bis zu den Netz-Anforderungen der gematik. Mit Simulationen, Rechnern, 3D-Labor und Quiz.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="prog" id="prog"></div>
+ </div>
+</header>
+
+<div class="wrap">
+ <nav class="side" id="side" aria-label="Inhalt"></nav>
+ <main id="main" tabindex="-1"></main>
+</div>
+
+<div hidden id="park">
+ <div class="lab" id="lab">
+  <div class="stage" id="stage">
+   <canvas id="cv" aria-label="3D-Netzwerkszene des Basis-Consumers"></canvas>
+   <div id="labels"></div>
+   <div class="toast" id="toast" role="status"></div>
+   <div class="hint">Ziehen dreht · Mausrad oder zwei Finger zoomen</div>
+  </div>
+  <div class="ctrl">
+   <h3>Simulation</h3>
+   <p id="sI"></p>
+   <div class="btns" id="btns"></div>
+   <div id="extra"></div>
+   <div class="leg"><span><i style="background:var(--cyan)"></i>erlaubt</span><span><i style="background:var(--mag)"></i>verworfen</span><span><i style="background:var(--amb)"></i>Log-Eintrag</span></div>
+   <div><div class="sm" style="margin-bottom:4px">Firewall-Log (Beispieldaten)</div><div class="logb" id="log" aria-live="polite"><div class="e">Noch keine Einträge.</div></div></div>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="in">
+  <p>Quellen: <a href="https://gemspec.gematik.de/docs/gemSpec/gemSpec_Basis_Consumer/latest/index.html">gemSpec_Basis_Consumer V1.13.0</a> · <a href="https://gemspec.gematik.de/docs/gemAnbT/gemAnbT_Basis-Consumer/latest/index.html">gemAnbT_Basis-Consumer ATV 1.6.1-0</a> · <a href="https://gemspec.gematik.de/downloads/gemProdT/gemProdT_Basis-Consumer/gemProdT_Basis-Consumer_PTV_1.10.3-0_V1.0.0.pdf">gemProdT_Basis-Consumer PTV 1.10.3-0</a> · <a href="https://gemspec.gematik.de/docs/gemSpec/gemSpec_Net/latest/index.html">gemSpec_Net V1.32.0</a>.</p>
+  <p>Zitate in Anführungszeichen sind kurze Originalauszüge, alles andere ist zusammengefasst. Die Listen wurden über einen Abrufdienst gelesen, der lange Dokumente zusammenfasst: vor Verwendung im Gutachten gegen das Original prüfen. Adressen, Regelwerke, Routing-Tabellen und Logs in Simulation und Rechnern sind Lernbeispiele. "Was ein Gutachter sehen will" und die Themen-Einordnung im Katalog sind fachliche Einschätzung, keine gematik-Vorgabe.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Katalog ================= */
+const WH={'A-SG':['Anbieter','Sicherheitsgutachten'],'A-AE':['Anbieter','Anbietererklärung'],'H-PG':['Hersteller','Produktgutachten'],'H-HE':['Hersteller','Herstellererklärung'],'H-PT':['Hersteller','Produkttest']};
+const K=[
+['A_17397-01','IP-Pakete mit Source Route Option','IP & Routing','A-SG H-PG','Keine Pakete mit Source-Route-Option erzeugen oder weiterleiten.','a17397'],
+['A_17405-01','Nur IPv4. IPv6 nur hardwareseitig vorbereitet','IP & Routing','A-SG H-PG H-HE','IPv4 auf allen Schnittstellen, Hardware Dual-Stack-fähig, IPv6-Pakete verwerfen.','a17405'],
+['A_17406-01','Kein dynamisches Routing','IP & Routing','A-SG H-PG','Keine dynamischen Routing-Protokolle.','a17406'],
+['A_17415-01','Kommunikation mit NET_TI_ZENTRAL','Segmente & NAT','A-SG H-PG','Pakete Richtung NET_TI_ZENTRAL nur vom Basis-Consumer selbst.','a17415'],
+['A_17417-01','Einschränkung von nicht genehmigten Traffic','Firewall & ICMP','A-SG H-PG','Default deny, nur ICMP 8/0, UDP, TCP und nötige Ports, still verwerfen.','a17417'],
+['A_17424-01','Firewall-Protokollierung','Firewall & ICMP','A-SG H-PG H-HE','Konfigurationsänderungen und verworfene Pakete protokollieren.','a17424'],
+['A_24025','Authentisierte, vertrauliche und integritätsgeschützte Kommunikation','TLS & Krypto','A-SG','Kommunikation zum HSM nur authentisiert, vertraulich, integritätsgeschützt.'],
+['A_24026','(Titel im Steckbrief gekürzt)','TLS & Krypto','A-SG','Private Schlüssel für KIM-CM-TLS-Zertifikate geschützt im HSM speichern.'],
+['A_17400-02','NAT-Umsetzung','Segmente & NAT','A-AE H-PT','NAT nach RFC 3022 für TI- und WANDA-Adressbereiche; Global Address aus dem AZPD-Adresspool.','g-adressen'],
+['A_17411-01','Kommunikation mit NET_TI_Offene_FD','Segmente & NAT','A-AE H-PT','Pakete zu NET_TI_Offene_FD und NET_WANDA_Smart weiterleiten.','a17415'],
+['A_21998-01','Kommunikation mit NET_WANDA_Basic','Segmente & NAT','A-AE H-PT','Pakete zu NET_WANDA_Basic weiterleiten.','a17415'],
+['A_17396','Verhalten als IPv4-Router','IP & Routing','H-HE','Verhält sich als IPv4-Router nach RFC 1812 mit Aktualisierungen aus RFC 2644.','g-routing'],
+['A_17425','Reagiere auf LAN_IP_Changed','IP & Routing','H-HE','LAN-Adapter bei geänderter IP oder DHCP-Renew neu initialisieren.'],
+['A_17426','Reagiere auf WAN_IP_Changed','IP & Routing','H-HE','WAN-Adapter bei geänderter IP oder DHCP-Renew neu initialisieren.'],
+['A_17430','Netzwerk-Routen einrichten','IP & Routing','H-HE','Konfiguration aller nötigen Routen ermöglichen.','g-routing'],
+['A_17474-01','Anzeige IP-Routinginformationen','IP & Routing','H-HE','Konfigurierte Routen und Routingtabelle anzeigen (Ziel, Gateway, Routing-Typ …).','g-routing'],
+['A_17574','Infrastruktur-Konfiguration aktualisieren','DNS & Dienste','H-PG','Täglich per TLS vom TI-Konfigurationsdienst laden, inkl. Bestandsnetze.xml.'],
+['A_17576','KSR lokalisieren','DNS & Dienste','H-HE','Konfigurationsdienst per DNS-SRV- und TXT-Abfragen finden.','g-dns'],
+['A_17498','Grundlagen des Namensdienstes','DNS & Dienste','H-HE','Rekursiver Caching-Nameserver für lokale Clients.','g-dns'],
+['A_17499','DNS-Forwards des DNS-Servers','DNS & Dienste','H-PT','TI-Namensraum, Bestandsnetze und lokale Domain an jeweils eigene DNS-Server weiterleiten.','g-dns'],
+['A_17500','DNS Stub-Resolver','DNS & Dienste','H-HE','Interne Dienste fragen immer den eigenen Caching-Nameserver.','g-dns'],
+['A_17509','Basisanwendung Namensdienst','DNS & Dienste','H-HE','Operation GetIPAddress löst FQDNs auf.','g-dns'],
+['A_17512-01','Initialisierung „Namensdienst und Dienstlokalisierung“','DNS & Dienste','H-HE','Caching-Nameserver beim Bootup starten.','g-dns'],
+['A_17513-01','Konfigurationsparameter Namensdienst und Dienstlokalisierung','DNS & Dienste','H-HE','DNS_SERVERS_CONSUMER und DNS_DOMAIN_CONSUMER konfigurierbar, TI-Parameter nur lesbar.','g-dns'],
+['A_17712','Zusätzlich alternative Schnittstellentechnologien','Sonstiges','H-HE','Weitere Schnittstellentechnologien dürfen angeboten werden (KANN).'],
+['A_17298','Synchronisation mit der Systemzeit der zentralen TI-Plattform','Zeit','H-PT','Systemzeit mit der zentralen TI synchronisieren.','g-zeit'],
+['A_17485','Maximale Zeitabweichung','Zeit','H-HE','Maximal ±20 ppm Abweichung gegenüber einer Referenzuhr.','g-zeit'],
+['GS-A_3832-01','DNS-Protokoll, Resolver-Implementierungen','DNS & Dienste','H-PT','','g-dns'],
+['GS-A_3834','DNS-Protokoll, Nameserver-Implementierungen','DNS & Dienste','H-HE','','g-dns'],
+['GS-A_3842-01','DNS, Verwendung von iterativen queries zwischen Nameservern','DNS & Dienste','H-HE','','g-dns'],
+['GS-A_3934','NTP-Client-Implementierungen, Protokoll NTPv4','Zeit','H-PT','','g-zeit'],
+['GS-A_3937','NTP-Client-Implementierungen, Association Mode und Polling Intervall','Zeit','H-PT','','g-zeit'],
+['GS-A_4009','Übertragungstechnologie auf OSI-Schicht LAN','IP & Routing','H-HE','Ethernet-Schnittstellen nach IEEE 802.3.','g-modell'],
+['GS-A_4010','Standards für IPv6','IP & Routing','H-HE','IPv6-Pflichtunterstützung nach RIPE-772.','g-header'],
+['GS-A_4011','Unterstützung des Dual-Stack Mode','IP & Routing','H-HE','IPv4 und IPv6 parallel unterstützen.','a17405'],
+['GS-A_4012','Leistungsanforderungen an den Dual-Stack Mode','IP & Routing','H-HE','IPv4 und IPv6 höchstens 15 % Leistungsunterschied.','a17405'],
+['GS-A_4831','Standards für IPv4','IP & Routing','H-HE','Pflicht-RFCs, u. a. 768, 791, 792, 826, 894, 1122, 9293.','g-header'],
+['GS-A_4053','Ingress und Egress Filtering','Firewall & ICMP','H-HE','Paketfilter kontrollieren ein- und ausgehenden Verkehr.','g-firewall'],
+['GS-A_4054','Paketfilter Default Deny','Firewall & ICMP','H-HE','Nur spezifizierter, erlaubter Verkehr; alles andere verboten.','g-firewall'],
+['GS-A_4884','Erlaubte ICMP-Types','Firewall & ICMP','H-HE','Nur ICMP-Typen 0, 3, 5, 8, 11, 12; Produktspecs dürfen weiter einschränken.','g-icmp'],
+['GS-A_4832','Path MTU Discovery und ICMP Response','Firewall & ICMP','H-PT','PMTUD nach RFC 1191 muss funktionieren; nötige ICMP-Meldungen durchlassen.','g-icmp'],
+['GS-A_4759-02','IPv4-Adressen Produkttyp zum SZZP','Segmente & NAT','H-PT','Systeme Richtung SZZP mit Adressen aus dem zugewiesenen /26-Block.','g-adressen'],
+['GS-A_4805','Abstimmung angeschlossener Produkttyp mit dem Anbieter Zentrales Netz','Segmente & NAT','H-HE','Anschlussparameter (IPv4-Bereich, Bandbreite, Anzahl SZZP …) an den Betreiber des Zentralen Netzes melden.'],
+['A_18464','TLS-Verbindungen, nicht Version 1.1','TLS & Krypto','H-PG','','g-tls'],
+['A_18467','TLS-Verbindungen, Version 1.3','TLS & Krypto','H-PG','','g-tls'],
+['GS-A_4385','TLS-Verbindungen, Version 1.2','TLS & Krypto','H-PG','','g-tls'],
+['A_21275-01','TLS-Verbindungen, zulässige Hashfunktionen bei Signaturen im TLS-Handshake','TLS & Krypto','H-PG H-PT','','g-tls'],
+['KOM-LE-A_2075-03','Prüfung von TLS-Server-Zertifikaten','TLS & Krypto','H-PG','','g-tls'],
+['A_17239','ECC-Migration, Unterstützung verschiedener kryptografischer Verfahren bei der TLS-Verwendung','TLS & Krypto','H-PT','','g-tls'],
+['A_22348-02','Caching der Prüfergebnisse der TLS-Server-Zertifikate','TLS & Krypto','H-PT','','g-tls'],
+['A_25232-01','TLS-Zertifikate für die Authentisierung gegenüber Clientsystemen','TLS & Krypto','H-PT','','g-tls'],
+['KOM-LE-A_2066','Verwendung von TLS für SMTP-Verbindungen mit Clientsystemen','TLS & Krypto','H-PT','','g-tls'],
+['KOM-LE-A_2067','Verwendung von TLS für POP3-Verbindungen mit Clientsystemen','TLS & Krypto','H-PT','','g-tls'],
+['KOM-LE-A_2074-01','Verbindung zu KOM-LE-Fachdiensten immer über TLS','TLS & Krypto','H-PT','','g-tls'],
+['GS-A_4662','Bedingungen für TLS-Handshake','TLS & Krypto','H-PT','','g-tls'],
+['GS-A_4663','Zertifikats-Prüfparameter für den TLS-Handshake','TLS & Krypto','H-PT','','g-tls'],
+['GS-A_5077','FQDN-Prüfung beim TLS-Handshake','TLS & Krypto','H-PT','','g-tls']
+].map(r=>({id:r[0],t:r[1],th:r[2],w:r[3].split(' '),k:r[4],ln:r[5]||''}));
+const SRC=id=>/^KOM-LE|^A_17239|^A_22348|^A_25232/.test(id)?'gemSpec_CM_KOMLE':/^A_18464|^A_18467|^A_21275|^GS-A_4385/.test(id)?'gemSpec_Krypt':/^GS-A_466|^GS-A_5077/.test(id)?'gemSpec_PKI':/^GS-A/.test(id)?'gemSpec_Net':'gemSpec_Basis_Consumer';
+const cnt=c=>K.filter(r=>r.w.includes(c)).length;
+const nA=K.filter(r=>r.w.some(w=>w[0]==='A')).length,nH=K.filter(r=>r.w.some(w=>w[0]==='H')).length;
+
+/* ================= AFO-Inhalte ================= */
+const A=[
+{k:'a17397',id:'A_17397-01',t:'IP-Pakete mit Source Route Option',short:'Source Route',w:['A-SG','H-PG'],
+ q:['„dass keine IP-Pakete mit gesetzter Source Route Option gemäß [RFC791] erzeugt oder weitergeleitet werden.“'],
+ sum:'Der Anbieter muss über die Betriebsumgebung sicherstellen, dass der Basis-Consumer solche Pakete weder selbst erzeugt noch weiterleitet. Wo das umgesetzt ist, muss in den Sicherheitsnachweisen dargestellt werden.',
+ memo:'Den Weg bestimmt der Basis-Consumer, nie der Absender.',
+ basics:`<p>Normalerweise entscheiden die <b>Router</b>, welchen Weg ein Paket nimmt: Jeder Router schaut in seine Routing-Tabelle und reicht das Paket zum nächsten Hop weiter. RFC 791 (IPv4) erlaubt aber im Header-Feld <i>Options</i>, dass der <b>Absender</b> den Weg vorgibt:</p>
+<ul><li><b>Loose Source and Record Route (LSRR, Option-Typ 131):</b> Der Absender nennt Zwischenstationen, die das Paket passieren muss. Dazwischen darf frei geroutet werden.</li>
+<li><b>Strict Source and Record Route (SSRR, Option-Typ 137):</b> Der Absender legt jede einzelne Station fest.</li></ul>
+<p>Bild dazu: ein Brief mit dem Vermerk "bitte über Postamt X und Y". Das Postamt würde sonst selbst entscheiden, jetzt entscheidet der Absender. Wo die Options im Header liegen, zeigt das Modul <a href="#g-header">IPv4-Header</a>.</p>`,
+ steps:['Ein Paket mit gesetzter LSRR-Option erreicht die LAN-Schnittstelle.','Die Firewall bzw. der IP-Stack erkennt die Option im Header (Feld Options, IHL &gt; 5).','Das Paket wird verworfen, nicht weitergeleitet und nicht beantwortet.','Der Basis-Consumer selbst erzeugt nie Pakete mit dieser Option.'],
+ why:'Source Routing umgeht die Routing-Entscheidungen des Betreibers. Angreifer nutzen es, um Filter zu umgehen, gefälschte Absenderadressen glaubwürdig zu machen (die Antwort kommt über den vorgegebenen Weg zurück) oder Netzstrukturen auszukundschaften. In IPv6 wurde das vergleichbare Routing Header Typ 0 mit RFC 5095 deshalb abgeschafft.',
+ proof:['Kernel-Einstellung, unter Linux z. B. <code>net.ipv4.conf.all.accept_source_route = 0</code> und <code>…default…= 0</code>','Firewall-Regel, die Pakete mit IP-Options LSRR/SSRR verwirft, im Regelwerk-Export','Bei Netzgeräten die entsprechende Einstellung, z. B. <code>no ip source-route</code> bei Cisco','Testnachweis: gezielt erzeugtes LSRR-Paket (z. B. mit Scapy) wird nicht weitergeleitet und im Log als verworfen sichtbar'],
+ rel:['A_17396','GS-A_4831'],
+ quiz:[{q:'Was macht die Option LSRR in einem IPv4-Paket?',a:['Sie verschlüsselt den Header','Der Absender gibt Zwischenstationen für den Weg vor','Sie verkürzt die TTL','Sie markiert das Paket als Priorität'],c:1,e:'LSRR = Loose Source and Record Route: Der Absender nennt Stationen, die das Paket passieren soll.'},
+ {q:'Woran erkennt ein Router, dass ein IPv4-Header Options enthält?',a:['Am Feld Protocol','Am Feld IHL, das dann größer als 5 ist','An der Zieladresse','Am Feld TTL'],c:1,e:'IHL zählt die Header-Länge in 32-Bit-Worten. Ohne Options ist sie 5 (20 Byte).'},
+ {q:'Was verlangt A_17397-01?',a:['Source-Route-Pakete nur protokollieren','Source-Route-Pakete weder erzeugen noch weiterleiten','Source Routing nur für IPv6 zulassen','Source Routing nur aus NET_CONSUMER zulassen'],c:1,e:'Solche Pakete dürfen weder erzeugt noch weitergeleitet werden.'}]},
+
+{k:'a17405',id:'A_17405-01',t:'Nur IPv4. IPv6 nur hardwareseitig vorbereitet',short:'Nur IPv4',w:['A-SG','H-PG','H-HE'],
+ q:['„die IP-Version 4 (IPv4) für alle seine IP-Schnittstellen unterstützen.“','„Die eingesetzte Hardware MUSS für den Einsatz von IPv4 und IPv6 im Dual-Stack-Mode geeignet sein.“','„sämtliche empfangenen IP-Pakete der Version 6 (IPv6) verwerfen.“'],
+ sum:'IPv4 ist auf allen Schnittstellen Pflicht. Die Hardware muss Dual-Stack-fähig sein, damit später auf IPv6 migriert werden kann. Bis dahin werden alle empfangenen IPv6-Pakete verworfen.',
+ memo:'Die Hardware kann IPv6, der Betrieb spricht nur IPv4.',
+ basics:`<p><b>IPv4</b> nutzt 32-Bit-Adressen (z. B. <code>10.0.0.23</code>), <b>IPv6</b> 128-Bit-Adressen (z. B. <code>fd00::23</code>). Beide sind eigene Protokolle mit eigenem Header. Das erste Feld im Header, <i>Version</i>, sagt, welches vorliegt (4 oder 6). Auf Ethernet unterscheidet schon der EtherType: 0x0800 für IPv4, 0x86DD für IPv6.</p>
+<p><b>Dual Stack</b> heißt: Ein Gerät spricht beide Protokolle gleichzeitig. Die AFO verlangt, dass die Hardware das <i>kann</i>, IPv6 im Betrieb aber nicht genutzt wird.</p>
+<p>Fallstrick: Viele Betriebssysteme aktivieren IPv6 automatisch. Über <i>Router Advertisements</i> (SLAAC, ICMPv6 Typ 134) bildet ein Server selbst IPv6-Adressen, ohne dass jemand das geplant hat. Deshalb reicht "wir nutzen kein IPv6" nicht: IPv6 muss aktiv verworfen werden.</p>`,
+ steps:['Ein Frame mit EtherType 0x86DD (IPv6) kommt an.','Der Basis-Consumer verarbeitet es nicht und leitet es nicht weiter.','Auch Router Advertisements bleiben wirkungslos: es entsteht keine IPv6-Adresse.','IPv4-Verkehr läuft normal weiter.'],
+ why:'Ein Protokoll, das nebenher läuft, aber nicht überwacht wird, ist ein Schlupfloch. IPv4-Regeln gelten nicht automatisch für IPv6, und Tunnel wie 6to4 oder Teredo können IPv4-Filter umgehen. Ein einziges, sauber gefiltertes Protokoll verkleinert die Angriffsfläche; die Dual-Stack-Hardware hält die Migration offen.',
+ proof:['Schnittstellen-Konfiguration mit nur IPv4-Adressen (z. B. <code>ip -4 addr</code> und leere Ausgabe von <code>ip -6 addr</code>)','IPv6 deaktiviert oder mit Default-Policy DROP gefiltert, z. B. <code>net.ipv6.conf.all.disable_ipv6 = 1</code> bzw. Regelwerk für die Familie ip6','Datenblatt der Hardware mit Dual-Stack-Fähigkeit','Test: IPv6-Ping oder Router Advertisement bleibt ohne Wirkung'],
+ rel:['GS-A_4011','GS-A_4012','GS-A_4010','GS-A_4831'],
+ quiz:[{q:'Was passiert mit einem empfangenen IPv6-Paket?',a:['Es wird in IPv4 übersetzt','Es wird weitergeleitet und protokolliert','Es wird verworfen','Es wird an den SZZP umgeleitet'],c:2,e:'Bis zur Migration werden sämtliche empfangenen IPv6-Pakete verworfen.'},
+ {q:'Warum muss IPv6 aktiv verworfen werden, obwohl niemand es konfiguriert hat?',a:['Weil IPv6 schneller ist','Weil Hosts über Router Advertisements selbst IPv6-Adressen bilden können','Weil IPv4 sonst nicht funktioniert','Weil der SZZP es verlangt'],c:1,e:'SLAAC lässt Hosts automatisch IPv6-Adressen bilden. Ohne Filter entstünde ein unüberwachter zweiter Kanal.'},
+ {q:'Wie viele Bit hat eine IPv6-Adresse?',a:['32','64','128','256'],c:2,e:'IPv6-Adressen sind 128 Bit lang, IPv4-Adressen 32 Bit.'}]},
+
+{k:'a17406',id:'A_17406-01',t:'Kein dynamisches Routing',short:'Kein dyn. Routing',w:['A-SG','H-PG'],
+ q:['„Die Anbindung des Basis-Consumers an die zentrale TI erfolgt über einen Sicheren Zentralen Zugangspunkt (SZZP),“','„dass nicht dynamische Routing-Protokolle eingesetzt werden.“'],
+ sum:'Der Anbieter muss sicherstellen, dass keine dynamischen Routing-Protokolle eingesetzt werden; die Spezifikation hält fest, dass der Produkttyp dynamisches Routing nicht unterstützt. Der erste Auszug stammt aus dem Text direkt vor der AFO.',
+ memo:'Routen werden eingetragen, nicht gelernt.',
+ basics:`<p>Eine <b>Routing-Tabelle</b> sagt für jedes Zielnetz, an welchen Next Hop ein Paket geht. Sie entsteht auf zwei Arten:</p>
+<ul><li><b>Statisch:</b> Ein Administrator trägt die Routen fest ein, z. B. "Alles für NET_TI_ZENTRAL geht an den SZZP". Der Hersteller muss das ermöglichen (A_17430) und die Tabelle anzeigen können (A_17474-01).</li>
+<li><b>Dynamisch:</b> Router tauschen laufend Informationen aus und berechnen Wege selbst. Typische Protokolle: <b>RIP</b> (UDP-Port 520), <b>OSPF</b> (eigenes IP-Protokoll 89), <b>BGP</b> (TCP-Port 179).</li></ul>
+<p>Dynamisches Routing lohnt sich in großen, wechselnden Netzen. Der Basis-Consumer hat eine kleine, feste Topologie: Kundennetz auf der einen Seite, SZZP und wenige TI-Segmente auf der anderen. Wie eine Tabelle durchsucht wird, kannst du im Modul <a href="#g-routing">Routing</a> ausprobieren.</p>`,
+ steps:['Ein fremder Router im Kundennetz sendet ein OSPF-Update mit einer falschen Route.','Der Basis-Consumer betreibt keinen Routing-Daemon und lässt OSPF (Protokoll 89) gar nicht erst durch.','Die statische Tabelle bleibt unverändert.','Normale Pakete folgen weiter der eingetragenen Route zum SZZP.'],
+ why:'Wer dynamisches Routing spricht, glaubt seinen Nachbarn. Ein manipulierter oder falsch konfigurierter Router kann dann Routen einschleusen ("Route Injection") und Verkehr umleiten oder mitlesen. Statische Routen sind vorhersagbar, prüfbar und lassen sich im Gutachten vollständig dokumentieren.',
+ proof:['Routing-Tabelle mit ausschließlich statischen Einträgen (z. B. <code>ip route show</code>, keine Einträge mit <code>proto ospf</code> oder <code>proto bgp</code>)','Nachweis, dass kein Routing-Daemon (FRR, BIRD, Quagga) installiert oder aktiv ist','Firewall-Regeln, die RIP, OSPF und BGP nicht zulassen','Netzplan mit den statischen Routen zum SZZP und zu den WANDA-Netzen'],
+ rel:['A_17430','A_17474-01','A_17396'],
+ quiz:[{q:'Welches ist ein dynamisches Routing-Protokoll?',a:['DNS','OSPF','NTP','LDAP'],c:1,e:'OSPF (Open Shortest Path First) berechnet Routen dynamisch.'},
+ {q:'Welches Risiko verringert der Verzicht auf dynamisches Routing vor allem?',a:['Hohe CPU-Last','Eingeschleuste falsche Routen durch fremde Router','Zu kurze Adressen','Langsame DNS-Antworten'],c:1,e:'Ohne dynamisches Routing kann kein Nachbar Routen einschleusen.'},
+ {q:'Woran würdest du in einer Linux-Routingtabelle dynamisch gelernte Routen erkennen?',a:['An der Metrik 0','Am Eintrag proto ospf oder proto bgp','An der Default-Route','Am Interface-Namen'],c:1,e:'Linux vermerkt die Herkunft einer Route im Feld proto (static, kernel, ospf, bgp …).'}]},
+
+{k:'a17415',id:'A_17415-01',t:'Kommunikation mit NET_TI_ZENTRAL',short:'NET_TI_ZENTRAL',w:['A-SG','H-PG'],
+ q:['IP-Pakete in Richtung NET_TI_ZENTRAL dürfen „ausschließlich vom Basis-Consumer ausgehen“.'],
+ sum:'Pakete in das Segment NET_TI_ZENTRAL (zentrale Dienste der TI) dürfen nur vom Basis-Consumer selbst stammen, nicht von Clients aus dem Kundennetz. Die Umsetzung ist in den Sicherheitsnachweisen darzustellen.',
+ memo:'In die zentrale TI spricht nur der Basis-Consumer selbst.',
+ basics:`<p>Die Spezifikation teilt die angebundenen Netze in Segmente (Tabelle 1, Kap. 5.1.1.1.1):</p>
+<table class="stack"><thead><tr><th>Segment</th><th>Produktiv</th><th>Was gilt für Client-Verkehr</th></tr></thead><tbody>
+<tr><td><code>NET_TI_ZENTRAL</code></td><td>TI_Zentral (zentrale Dienste)</td><td class="no">nur der Basis-Consumer selbst (A_17415-01)</td></tr>
+<tr><td><code>NET_TI_OFFENE_FD</code></td><td>Offene Fachdienste</td><td class="ok">wird weitergeleitet (A_17411-01)</td></tr>
+<tr><td><code>NET_WANDA_Smart</code></td><td>WANDA Smart</td><td class="ok">wird weitergeleitet (A_17411-01)</td></tr>
+<tr><td><code>NET_WANDA_Basic</code></td><td>WANDA Basic</td><td class="ok">wird weitergeleitet (A_21998-01)</td></tr>
+<tr><td><code>NET_TI_GESICHERTE_FD</code></td><td>Gesicherte Fachdienste</td><td>im Segment-Mapping genannt</td></tr>
+<tr><td><code>NET_CONSUMER</code></td><td>Netze der Einsatzumgebung</td><td>Herkunft der Clients</td></tr></tbody></table>
+<p>Der Basis-Consumer braucht zentrale Dienste selbst, etwa DNS oder die Zertifikatsprüfung. Clients nutzen diese Dienste über ihn, nicht direkt. Weitergeleiteter Client-Verkehr wird per <b>NAT</b> (A_17400-02) auf eine Adresse aus dem TI-Adresspool umgesetzt; mehr dazu im Modul <a href="#g-adressen">Adressen und NAT</a>.</p>`,
+ steps:['Der Basis-Consumer fragt einen zentralen DNS-Server an: erlaubt, er ist selbst Absender.','Ein Client schickt ein Paket direkt an eine Adresse in NET_TI_ZENTRAL.','Die WAN-Firewall erkennt Ziel NET_TI_ZENTRAL mit Herkunft NET_CONSUMER und verwirft es.','Ein Client-Paket an einen offenen Fachdienst wird dagegen per NAT weitergeleitet.'],
+ why:'Die zentralen Dienste sind das Rückgrat der TI. Wenn nur der Basis-Consumer dorthin spricht, gibt es genau einen kontrollierten Absender, der sich authentisiert, protokolliert und filtert. Ein kompromittierter Client hat keinen direkten Weg zu zentralen Diensten.',
+ proof:['Regelwerk: Verkehr aus NET_CONSUMER mit Ziel NET_TI_ZENTRAL wird nicht weitergeleitet','Kommunikationsmatrix: welche Dienste des Basis-Consumers welche zentralen Dienste nutzen','Test: Verbindungsversuch eines Clients direkt in NET_TI_ZENTRAL schlägt fehl und steht im Log'],
+ rel:['A_17411-01','A_21998-01','A_17400-02','GS-A_4759-02'],
+ quiz:[{q:'Ein Client will direkt einen zentralen TI-Dienst erreichen. Was gilt?',a:['Erlaubt bei TCP 443','Nicht erlaubt: nur der Basis-Consumer darf Absender sein','Erlaubt bei IPv4','Erlaubt über WANDA Smart'],c:1,e:'Pakete nach NET_TI_ZENTRAL dürfen ausschließlich vom Basis-Consumer ausgehen.'},
+ {q:'Was passiert mit einem Client-Paket an einen offenen Fachdienst?',a:['Es wird verworfen','Es wird weitergeleitet (A_17411-01)','Es geht nur über NET_TI_ZENTRAL','Es wird in IPv6 umgewandelt'],c:1,e:'A_17411-01 verlangt die Weiterleitung zu NET_TI_Offene_FD und NET_WANDA_Smart.'},
+ {q:'Welches Segment steht für die Netze hinter dem Basis-Consumer?',a:['NET_TI_ZENTRAL','NET_WANDA_Basic','NET_CONSUMER','NET_TI_OFFENE_FD'],c:2,e:'NET_CONSUMER listet die Netze der Einsatzumgebung.'}]},
+
+{k:'a17417',id:'A_17417-01',t:'Einschränkung von nicht genehmigten Traffic',short:'Default deny',w:['A-SG','H-PG'],
+ q:[],
+ sum:'Nicht genehmigter Traffic ist zu blockieren. Zusammengefasst: Default deny; nur die IP-Protokolle ICMP (eingeschränkt auf Typ 8 und 0), UDP und TCP; nur die für den Betrieb unerlässlichen Ports; abgelehnte Pakete werden verworfen, ohne ICMP "Destination Unreachable" zu senden; Maßnahmen, um unberechtigte Aktivitäten zu erkennen und zu beheben. Umsetzungshinweis: Für LAN- und WAN-Adapter dürfen zwei getrennte Regelsets genutzt werden.',
+ memo:'Erlaubt ist nur, was ausdrücklich begründet freigegeben ist.',
+ basics:`<p>Eine Firewall arbeitet ihre <b>Regelliste</b> von oben nach unten ab. Jede Regel prüft Merkmale des Pakets: Quelle, Ziel, Protokoll und Port. Die erste passende Regel entscheidet. Passt keine, entscheidet die <b>Default-Policy</b>.</p>
+<pre>Default-Policy: DROP
+1  ACCEPT tcp  NET_CONSUMER   → Basis-Consumer   dport 443
+2  ACCEPT udp  Basis-Consumer → NET_TI_ZENTRAL   dport 53
+3  ACCEPT tcp  NET_CONSUMER   → NET_TI_OFFENE_FD dport 443
+4  ACCEPT icmp any → any  type 8,0
+   alles andere: still verworfen</pre>
+<p class="src">Beispiel-Regelwerk zum Lernen, nicht aus der Spezifikation. Im Labor oben kannst du es testen.</p>
+<p><b>Protokollnummern</b> stehen im IP-Header: 1 = ICMP, 6 = TCP, 17 = UDP. Alles andere, z. B. 47 (GRE), 50 (ESP) oder 89 (OSPF), ist damit ausgeschlossen.</p>
+<p><b>Still verwerfen:</b> Ein Portscanner wie nmap unterscheidet "closed" (eine Ablehnung kommt zurück) von "filtered" (nichts kommt zurück). Ohne Antwort erfährt er weniger, und jede Probe kostet ihn Wartezeit. Mehr im Modul <a href="#g-firewall">Firewall</a> und <a href="#g-icmp">ICMP</a>.</p>`,
+ steps:['Paket kommt an der LAN- oder WAN-Seite an; das jeweilige Regelset wird geprüft.','Protokoll nicht 1, 6 oder 17? Sofort verwerfen.','Keine Regel passt auf Quelle, Ziel und Port? Default deny greift.','Verworfen wird still: kein ICMP Destination Unreachable, kein Reset.','Das Verwerfen wird protokolliert (A_17424-01) und kann einen Alarm auslösen.'],
+ why:'Default deny dreht die Beweislast um: Nicht jeder gefährliche Dienst muss gesperrt werden, sondern jeder benötigte muss begründet freigegeben werden. Das verkleinert die Angriffsfläche und macht das Regelwerk prüfbar. Die enge ICMP-Freigabe erlaubt ping, sperrt aber Typen wie Redirect (5), die zum Umleiten missbraucht werden können.',
+ proof:['Vollständiger Export des Regelwerks mit Default-Policy DROP, getrennt nach LAN- und WAN-Seite','Portmatrix: jeder freigegebene Port mit Zweck und Begründung','Konfiguration "drop" statt "reject"','Beschreibung, wie unberechtigte Aktivitäten erkannt und behandelt werden (Log-Auswertung, Alarme, IDS)','Portscan von außen, der nur die freigegebenen Ports zeigt'],
+ rel:['GS-A_4054','GS-A_4053','GS-A_4884','GS-A_4832'],
+ quiz:[{q:'Welche IP-Protokolle bleiben erlaubt?',a:['Alle außer GRE','ICMP (nur Typ 8 und 0), UDP, TCP','Nur TCP','TCP, UDP und OSPF'],c:1,e:'Beschränkung auf ICMP (Typ 8 und 0), UDP und TCP.'},
+ {q:'Ein Paket an einen gesperrten Port kommt an. Was soll passieren?',a:['ICMP Destination Unreachable senden','TCP-Reset senden','Still verwerfen','An den Absender zurückschicken'],c:2,e:'Abgelehnte Pakete werden ohne ICMP Destination Unreachable verworfen.'},
+ {q:'Was bedeutet Default deny?',a:['Alles erlaubt, Ausnahmen gesperrt','Alles gesperrt, Ausnahmen erlaubt','Nur ausgehend gesperrt','Nur IPv6 gesperrt'],c:1,e:'Grundsätzlich wird alles verworfen; nur explizit freigegebener Verkehr passiert.'},
+ {q:'Welche Regel greift bei einer Liste, wenn zwei Regeln passen?',a:['Die letzte','Die erste passende','Die mit dem höchsten Port','Beide gleichzeitig'],c:1,e:'Paketfilter arbeiten "first match": die erste passende Regel entscheidet.'}]},
+
+{k:'a17424',id:'A_17424-01',t:'Firewall-Protokollierung',short:'Protokollierung',w:['A-SG','H-PG','H-HE'],
+ q:[],
+ sum:'Zu protokollieren sind Konfigurationsänderungen an der Firewall, jeweils mit Zeitstempel, Aktion, Details und Auslöser, sowie die von der Firewall verworfenen IP-Pakete. Layer-3-Broadcasts dürfen ausgenommen werden. Die Umsetzung ist in den Sicherheitsnachweisen darzustellen.',
+ memo:'Jedes DROP und jede Regeländerung hinterlässt eine Spur.',
+ basics:`<p>Ein <b>Log</b> ist ein fortlaufendes Protokoll von Ereignissen. Für die Firewall zählen zwei Arten:</p>
+<ul><li><b>Konfigurationsänderungen:</b> Wer hat wann welche Regel geändert? Mit Zeitstempel, Aktion, Details und Auslöser.</li>
+<li><b>Verworfene Pakete:</b> Jedes DROP erzeugt einen Eintrag, z. B. mit Quelle, Ziel, Protokoll, Port und greifender Regel.</li></ul>
+<pre>2026-12-14 09:12:04 DROP src=10.20.0.23 dst=10.30.0.1 proto=TCP dport=23 rule=default-deny
+2026-12-14 09:15:40 CONFIG user=admin2 action=rule-add details="ACCEPT tcp 443 NET_CONSUMER→BC"</pre>
+<p class="src">Beispielzeilen; Format und Adressen sind ausgedacht.</p>
+<p><b>Broadcasts</b> (an <code>255.255.255.255</code> oder die Broadcast-Adresse eines Subnetzes) entstehen ständig, etwa durch DHCP. Sie dürfen ausgenommen werden, damit das Log nicht im Rauschen untergeht.</p>
+<p><b>Zeit:</b> Logs sind nur so gut wie ihre Zeitstempel. Darum hängen sie an der Zeitsynchronisation (A_17298, A_17485), siehe <a href="#g-zeit">Zeit und NTP</a>.</p>`,
+ steps:['Die Firewall verwirft ein Paket (z. B. TCP 3389 von einem fremden Gerät).','Sie schreibt sofort einen Eintrag mit Zeitstempel, Quelle, Ziel, Protokoll, Port und Regel.','Ein Admin ändert eine Regel: auch das wird mit Auslöser und Details protokolliert.','Die Einträge landen in einem geschützten Log-Speicher und werden ausgewertet.'],
+ why:'Ohne Protokoll ist ein Angriff nicht nachvollziehbar. Drop-Logs zeigen Scans früh; Konfig-Logs zeigen, ob jemand die Firewall unbemerkt aufgeweicht hat. Beides ist Grundlage für die Erkennung aus A_17417-01 und für Forensik nach einem Vorfall.',
+ proof:['Logging-Konfiguration (Log-Regel vor der Default-Policy, Syslog-Ziel)','Beispieleinträge für ein verworfenes Paket und für eine Konfigurationsänderung mit allen Feldern','Zeitsynchronisation der Firewall','Schutz der Logs vor Veränderung, Aufbewahrung, Zuständigkeit für die Auswertung'],
+ rel:['A_17298','A_17485'],
+ quiz:[{q:'Welche Ereignisse sind mindestens zu protokollieren?',a:['Nur erfolgreiche Verbindungen','Konfigurationsänderungen und verworfene Pakete','Nur Logins','Nur IPv6-Pakete'],c:1,e:'Konfigurationsänderungen an der Firewall und verworfene IP-Pakete.'},
+ {q:'Was darf ausgenommen werden?',a:['Konfigurationsänderungen','Pakete an Port 23','Layer-3-Broadcasts','ICMP Echo Requests'],c:2,e:'Layer-3-Broadcasts dürfen ausgenommen werden.'},
+ {q:'Warum hängt gutes Logging an der Zeitsynchronisation?',a:['Weil NTP Logs verschlüsselt','Weil Ereignisse sonst nicht zeitlich korrelierbar sind','Weil Logs sonst gelöscht werden','Gar nicht'],c:1,e:'Nur mit stimmigen Zeitstempeln lassen sich Ereignisse über Systeme hinweg zuordnen.'}]}
+];
+
+/* ================= Grundlagen ================= */
+const G=[
+{k:'bc-was',t:'Was ist der Basis-Consumer?',h:()=>`<h2>Was ist der Basis-Consumer?</h2>
+<p>Der Basis-Consumer ist ein Produkttyp der Telematikinfrastruktur (TI). Er realisiert den konzeptionellen "RZ-Consumer" aus der TI-Plattform-Architektur und wird in einem <b>Rechenzentrum</b> betrieben. Über ihn nehmen berechtigte Organisationen an der <b>KIM-Kommunikation</b> (Kommunikation im Medizinwesen) teil. Den Zugriff auf Fachanwendungen der TI erlaubt er nicht, Fachmodule enthält er keine.</p>
+<p>Nutzergruppen werden über ihre Institutionskarte identifiziert, etwa eine SMC-B Org oder eine SMC-B für Kostenträger. Der Basis-Consumer übernimmt dabei Aufgaben, die in einer Praxis der Konnektor erledigt, aber zentral für viele Nutzer und ohne Kartenterminal vor Ort.</p>
+<p class="src">Quelle: gemSpec_Basis_Consumer V1.13.0, Kap. 1–3, über einen Abrufdienst zusammengefasst.</p>
+<h3>Bestandteile</h3>
+<div class="analog"><div><b>Basisdienste</b><p>Verschlüsselungs-, Signatur- und Zertifikatsdienst, etwa EncryptDocument, SignDocument, VerifyCertificate (Kap. 4, 6).</p></div><div><b>LDAP-Proxy</b><p>Fragt den Verzeichnisdienst der TI ab, über LDAPv3 (Kap. 4.2).</p></div><div><b>Clientmodul KOM-LE</b><p>Sendet und empfängt KIM-Nachrichten. Systemprozesse des Basis-Consumers ersetzen dabei den Konnektor (Kap. 4.3).</p></div></div>
+<div class="analog"><div><b>Netzanbindung</b><p>Schnittstellen, Firewall mit Default deny, NAT, statisches Routing, nur IPv4 (Kap. 5.1.1).</p></div><div><b>Zeit und Namen</b><p>NTP-Client gegen die zentrale TI (A_17485) und Caching-Nameserver (A_17498, A_17499).</p></div><div><b>Schlüssel und Identitäten</b><p>Private Schlüssel in einem geprüften HSM (A_17598). Nutzer verwenden nur ihre eigenen Identitäten (A_24024).</p></div></div>
+<h3>Netzsegmente</h3>
+<p>Die Spezifikation teilt das Umfeld in Netzsegmente ein. An ihnen entscheiden Routing und Firewall, was erlaubt ist.</p>
+<table class="stack"><thead><tr><th>Segment</th><th>Was dort liegt</th><th>Bezug</th></tr></thead><tbody>
+<tr><td><code>NET_CONSUMER</code></td><td>Netz der Einsatzumgebung, aus dem die Clients kommen</td><td>Quelle der Nutzerverbindungen, NAT (A_17400-02)</td></tr>
+<tr><td><code>NET_TI_ZENTRAL</code></td><td>zentrale Dienste der TI, z. B. DNS und Zeit</td><td>nur der Basis-Consumer selbst darf dorthin (A_17415-01)</td></tr>
+<tr><td><code>NET_TI_OFFENE_FD</code></td><td>offene Fachdienste</td><td>Weiterleitung erlaubt (A_17411-01)</td></tr>
+<tr><td><code>NET_TI_GESICHERTE_FD</code></td><td>gesicherte Fachdienste</td><td>siehe Katalog</td></tr>
+<tr><td><code>NET_WANDA_Basic</code>, <code>NET_WANDA_Smart</code></td><td>angeschlossene weitere Anwendungen (Bestandsnetze)</td><td>Weiterleitung nach A_21998-01 bzw. Regelwerk</td></tr></tbody></table>
+<p class="src">Zuordnung nach gemSpec_Basis_Consumer Tab. 1 und den AFO-Titeln, vereinfacht.</p>
+<p>Die Anbindung an die zentrale TI läuft über einen <b>Sicheren Zentralen Zugangspunkt</b> (SZZP, gemSpec_Net). Netzkonfiguration wie die Liste der Bestandsnetze wird täglich aktualisiert (A_17574).</p>`},
+{k:'bc-zul',t:'Zulassung und Prüfverfahren',h:()=>`<h2>Wie ein Basis-Consumer zugelassen wird</h2>
+<p>Bevor ein Basis-Consumer in der TI betrieben werden darf, braucht es zwei Zulassungen: eine für das <b>Produkt</b> (Hersteller) und eine für den <b>Betrieb</b> (Anbieter). Welche Anforderungen jeweils gelten, legen <b>Steckbriefe</b> fest. Zu jeder Anforderung steht dort auch das <b>Prüfverfahren</b>, also wie sie nachgewiesen wird.</p>
+<table class="stack"><thead><tr><th>Steckbrief</th><th>für</th><th>Festlegungen nach Prüfverfahren</th></tr></thead><tbody>
+<tr><td>gemProdT_Basis-Consumer PTV 1.10.3-0</td><td>Hersteller (Produkt)</td><td>Produkttest 168 · Herstellererklärung 212 · Produktgutachten 56 · weitere 19</td></tr>
+<tr><td>gemAnbT_Basis-Consumer ATV 1.6.1-0</td><td>Anbieter (Betrieb)</td><td>143 insgesamt, davon 22 im Sicherheitsgutachten</td></tr></tbody></table>
+<p class="src">Zählung nach den Kapiteln der Steckbriefe, über einen Abrufdienst gelesen.</p>
+<h3>Ablauf der Anbieterzulassung</h3>
+<div data-sim="zul"></div>
+<ol class="timeline">
+<li><b>Antrag</b>Über das Fachportal der gematik. Danach gibt es einen Verfahrensschlüssel (Kap. 2.1).</li>
+<li><b>Voraussetzungen</b>Produktzulassung des eingesetzten Basis-Consumers und Bestätigung des Sicherheitsgutachtens (Kap. 2.2, Tab. 1 und 3).</li>
+<li><b>Nachweise</b>Sicherheitstechnische Eignung (Sicherheitsgutachten, Dokumenten- und Prozessprüfung) und betriebliche Eignung (Prozessprüfung, Betriebshandbuch). Fehler können nachgebessert werden (Kap. 2.3, 3).</li>
+<li><b>Entscheidung</b>Innerhalb von höchstens vier Wochen nach vollständigen Nachweisen, einmal um vier Wochen verlängerbar (Kap. 2.4).</li>
+<li><b>Nach der Zulassung</b>Änderungen an Nachweisen sind mitzuteilen. Bei nicht mehr erfüllten Anforderungen ist ein Widerruf möglich (Kap. 2.3.1, 4.3).</li></ol>
+<p class="src">Quelle: gemZul_Anbieter V2.22.0 (07.05.2026), über einen Abrufdienst zusammengefasst.</p>
+<h3>Was das Sicherheitsgutachten ist</h3>
+<p>Ein unabhängiger Sicherheitsgutachter prüft, ob der Anbieter die Anforderungen aus dem Kapitel "Sicherheitsgutachten" des Anbietertypsteckbriefs umsetzt. Die Prüfung richtet sich nach der gematik-Richtlinie zur Prüfung der sicherheitstechnischen Eignung (gemRL_PruefSichEig_DS). Für den Basis-Consumer betreffen 6 der 22 Gutachten-Anforderungen das Netzwerk. Sie sind Thema von Stufe 6.</p>
+<h3>Und die physische Sicherheit?</h3>
+<p>Im Anbietertypsteckbrief stehen keine eigenen Anforderungen zu Gebäude, Zutritt oder Facility Management. Solche Themen können über allgemeine Sicherheitsanforderungen und das Sicherheitskonzept des Anbieters in die Prüfung kommen. Das ist eine fachliche Einschätzung, keine gematik-Aussage.</p>`},
+{k:'bc-rel',t:'Releases und Stände',h:()=>`<h2>Releases und Dokumentstände</h2>
+<p>Die gematik bündelt Änderungen in <b>Releases</b>. Jedes Release legt fest, welche Version von Spezifikation und Steckbrief gilt. Für eine Prüfung zählt immer der Stand, der im Zulassungsverfahren als Prüfgrundlage genannt ist.</p>
+<table class="stack"><thead><tr><th>Dokument</th><th>Stand in dieser App</th></tr></thead><tbody>
+<tr><td>gemSpec_Basis_Consumer</td><td>V1.13.0</td></tr>
+<tr><td>gemAnbT_Basis-Consumer</td><td>ATV 1.6.1-0 (Dokument V1.0.0)</td></tr>
+<tr><td>gemProdT_Basis-Consumer</td><td>PTV 1.10.3-0</td></tr>
+<tr><td>gemSpec_Net</td><td>V1.32.0</td></tr>
+<tr><td>gemZul_Anbieter</td><td>V2.22.0 (07.05.2026)</td></tr></tbody></table>
+<h3>Was zu ePA 2027 öffentlich bekannt ist</h3>
+<ul><li>Das Release ePA_27 steht seit dem 08.12.2026 auf gemspec.gematik.de.</li>
+<li>Zum Entwurf von Teil 2 lief eine Kommentierungsphase bis zum 05.11.2026.</li>
+<li>Öffentliche Einreichungsfristen für Zulassungen zu ePA_27 haben wir nicht gefunden.</li></ul>
+<p class="note">Der Basis-Consumer ist kein ePA-Produkt. Releases können aber gemeinsame Querschnittsdokumente wie gemSpec_Net oder Krypto-Vorgaben ändern. Deshalb lohnt der Blick auf jedes neue Release.</p>
+<h3>Wo du nachschlägst</h3>
+<ul><li><a href="https://gemspec.gematik.de/">gemspec.gematik.de</a>: Spezifikationen, Steckbriefe, Releases</li>
+<li><a href="https://fachportal.gematik.de/zulassungen">fachportal.gematik.de/zulassungen</a>: Verfahrensbeschreibungen und Anträge</li></ul>`},
+{k:'b-bits',t:'Bits und Bytes',h:()=>`<h2>Bits und Bytes: die Sprache der Netze</h2>
+<p>Alles, was durch ein Netz geht, ist eine Folge von Nullen und Einsen. Ein <b>Bit</b> ist eine einzelne 0 oder 1. Acht Bits ergeben ein <b>Byte</b>. In Netzwerknormen heißt ein Byte oft <b>Oktett</b>, weil es genau acht Bits sind.</p>
+<h3>Stellenwerte im Binärsystem</h3>
+<p>Im Dezimalsystem ist jede Stelle zehnmal so viel wert wie die rechte Nachbarstelle (1, 10, 100 …). Im Binärsystem ist sie doppelt so viel wert: 1, 2, 4, 8, 16, 32, 64, 128. Ein Byte kann deshalb 2⁸ = 256 verschiedene Werte annehmen, also 0 bis 255. Darum ist jede Zahl in einer IPv4-Adresse höchstens 255.</p>
+<div class="tool"><h3>Bit-Schalter</h3><p>Schalte Bits an und aus und beobachte Dezimal- und Hex-Wert.</p><div class="bits" id="bits"></div><div class="out" id="bitOut"></div></div>
+<h3>Hexadezimal: kurz geschrieben</h3>
+<p>Lange Binärzahlen sind schwer zu lesen. Hexadezimal fasst je 4 Bit zu einer Ziffer zusammen: 0–9 und A–F (A = 10 … F = 15). Ein Byte sind genau zwei Hex-Ziffern: <code>1111 1111</code> = <code>FF</code> = 255. Protokolle schreiben Hex oft mit dem Präfix <code>0x</code>, etwa EtherType <code>0x0800</code> für IPv4 und <code>0x86DD</code> für IPv6. An diesem Wert erkennt ein Gerät, dass ein IPv6-Paket ankommt, das nach A_17405-01 verworfen wird.</p>
+<h3>Adressen sind nur Zahlen</h3>
+<p>Eine IPv4-Adresse besteht aus 4 Byte = 32 Bit. Die Schreibweise <code>10.20.0.23</code> zeigt jedes Byte als Dezimalzahl, getrennt durch Punkte ("dotted decimal"). Für den Rechner ist es eine einzige 32-Bit-Zahl.</p>
+<div class="tool"><h3>IPv4-Adresse in Bits</h3><div class="row"><label>IPv4-Adresse<input id="bIp" value="10.20.0.23" spellcheck="false"></label></div><div class="out" id="bIpOut"></div></div>
+<h3>Wichtige Größen</h3>
+<table class="stack"><thead><tr><th>Was</th><th>Größe</th><th>Wertebereich</th></tr></thead><tbody>
+<tr><td>Byte (Oktett)</td><td>8 Bit</td><td>0–255</td></tr>
+<tr><td>Portnummer</td><td>16 Bit</td><td>0–65.535</td></tr>
+<tr><td>IPv4-Adresse</td><td>32 Bit</td><td>ca. 4,3 Milliarden</td></tr>
+<tr><td>MAC-Adresse</td><td>48 Bit</td><td>6 Byte, in Hex geschrieben</td></tr>
+<tr><td>IPv6-Adresse</td><td>128 Bit</td><td>16 Byte, in Hex geschrieben</td></tr></tbody></table>
+<h3>Bit pro Sekunde oder Byte?</h3>
+<p>Leitungen werden in Bit pro Sekunde angegeben, Dateien in Byte. Eine 100-Mbit/s-Leitung überträgt höchstens 12,5 Megabyte pro Sekunde, und davon gehen noch Header ab (Modul "Pakete").</p>`,init:initBits},
+{k:'b-netz',t:'Was ist ein Netz?',h:()=>`<h2>Was ist ein Netz?</h2>
+<p>Ein Netz besteht aus <b>Knoten</b> (Rechner, Drucker, Server, Router) und <b>Verbindungen</b> (Kabel, Glasfaser, Funk). Damit Knoten sich verstehen, halten sie sich an gemeinsame Regeln, die <b>Protokolle</b>.</p>
+<div class="analog"><div><b>LAN</b><p>Local Area Network: das Netz in einem Gebäude oder Rechenzentrum. Hohe Geschwindigkeit, ein Betreiber.</p></div><div><b>WAN</b><p>Wide Area Network: verbindet Standorte über weite Strecken, oft über Leitungen eines Providers.</p></div><div><b>Geschlossene Netze</b><p>Die TI ist ein eigenes, vom Internet getrennt betriebenes Netz. Wer hinein will, braucht einen definierten Zugangspunkt.</p></div></div>
+<h3>Switch, Router, Firewall</h3>
+<table class="stack"><thead><tr><th>Gerät</th><th>Schicht</th><th>arbeitet mit</th><th>Aufgabe</th></tr></thead><tbody>
+<tr><td>Switch</td><td>2 (Sicherung)</td><td>MAC-Adressen</td><td>verbindet Geräte im selben Netz</td></tr>
+<tr><td>Router</td><td>3 (Vermittlung)</td><td>IP-Adressen</td><td>verbindet verschiedene Netze und wählt den Weg</td></tr>
+<tr><td>Firewall</td><td>3 und 4</td><td>IP-Adressen, Protokolle, Ports</td><td>entscheidet, welche Pakete durchdürfen</td></tr></tbody></table>
+<p>Die Schichten lernst du in Stufe 2 genauer kennen. Für jetzt reicht: Ein Switch kennt nur das eigene Netz, ein Router verbindet Netze.</p>
+<h3>Gateway und ARP</h3>
+<p>Will ein Rechner ein Ziel außerhalb seines Netzes erreichen, schickt er das Paket an sein <b>Standard-Gateway</b>, einen Router. Ob das Ziel im eigenen Netz liegt, erkennt er an der Subnetzmaske (Stufe 2, "Adressen"). Für den Versand über das Kabel braucht er außerdem die MAC-Adresse des Nachbarn. Die fragt er mit <b>ARP</b> (Address Resolution Protocol) per Rundruf ab.</p>
+<div data-sim="arp"></div>
+<h3>Wo steht der Basis-Consumer?</h3>
+<p>Der Basis-Consumer verbindet das Netz eines Betreibers mit der zentralen TI. Er ist dabei <b>Router</b> (leitet Pakete zwischen den Netzen weiter), <b>Firewall</b> (filtert) und <b>Dienstanbieter</b> (z. B. DNS, Zeit). Deshalb betreffen viele seiner Anforderungen Routing und Filterung.</p>
+<pre>[Clients]──LAN──[Basis-Consumer: Router + Firewall + Dienste]──WAN──[SZZP]──[zentrale TI]
+                                                             └──[offene Fachdienste]</pre>
+<p class="src">Vereinfachte Darstellung; Netznamen wie NET_TI_ZENTRAL folgen gemSpec_Net.</p>`},
+{k:'b-pakete',t:'Pakete',h:()=>`<h2>Pakete: warum Daten in Stücke zerlegt werden</h2>
+<p>Früher reservierte das Telefonnetz für jedes Gespräch eine feste Leitung (<b>Leitungsvermittlung</b>). Datennetze arbeiten anders: Sie zerlegen Nachrichten in <b>Pakete</b>. Jedes Paket reist einzeln, und viele Absender teilen sich dieselben Leitungen (<b>Paketvermittlung</b>). Das nutzt Leitungen besser aus und übersteht Ausfälle, weil Pakete andere Wege nehmen können.</p>
+<h3>Kopf und Inhalt</h3>
+<p>Jedes Paket hat einen <b>Header</b> mit Steuerdaten (Absender, Ziel, Länge, Protokoll …) und die <b>Nutzdaten</b> (Payload). Netzgeräte lesen nur die Header, um zu entscheiden, wohin das Paket geht und ob es durchdarf.</p>
+<div class="analog"><div><b>IP-Adresse = Hausadresse</b><p>Bleibt auf dem ganzen Weg gleich (außer bei NAT). Sagt, zu welchem Rechner das Paket soll.</p></div><div><b>Port = Wohnungsnummer</b><p>Sagt, welches Programm auf dem Rechner das Paket bekommt, z. B. 443 für HTTPS.</p></div><div><b>MAC = Lieferwagen</b><p>Gilt nur für eine Teilstrecke. An jedem Router wird das Paket in einen neuen Frame mit neuen MAC-Adressen umgeladen.</p></div></div>
+<h3>Wie groß darf ein Paket sein?</h3>
+<p>Jede Leitung hat eine <b>MTU</b> (Maximum Transmission Unit): die größte Paketgröße, die sie am Stück transportiert. Bei Ethernet sind das 1500 Byte für das IP-Paket. Davon belegen IPv4-Header (20 Byte) und TCP-Header (20 Byte) zusammen 40 Byte, es bleiben 1460 Byte Nutzdaten. Diese Zahl heißt <b>MSS</b> (Maximum Segment Size).</p>
+<div class="tool"><h3>Paket-Rechner</h3><div class="row"><label>Datenmenge in Byte<input id="pkD" type="number" value="10000" min="1" step="1"></label><label>MTU in Byte<input id="pkM" type="number" value="1500" min="68" step="1"></label><label>Header je Paket<select id="pkH"><option value="40">40 (IPv4 + TCP)</option><option value="28">28 (IPv4 + UDP)</option></select></label></div><div class="out" id="pkOut"></div><div class="pkts" id="pkV" aria-hidden="true"></div><div class="legend"><span><i style="background:var(--mag)"></i>Header</span><span><i style="background:var(--cyan)"></i>Nutzdaten</span></div></div>
+<h3>IP liefert "best effort"</h3>
+<p>IP verspricht nicht, dass ein Paket ankommt. Pakete können verloren gehen, doppelt oder in falscher Reihenfolge ankommen. Um Zuverlässigkeit kümmert sich TCP eine Schicht höher (Stufe 2). Gibt es unterwegs ein Problem, meldet das oft ICMP (Stufe 3).</p>
+<p><b>Bezug zum Basis-Consumer:</b> Eine Firewall entscheidet für jedes Paket einzeln anhand seiner Header (A_17417-01). Ist ein Weg enger als 1500 Byte, braucht es Path MTU Discovery (GS-A_4832, Modul ICMP).</p>`,init:initPkt},
+{k:'b-tcp',t:'TCP, UDP und Ports',h:()=>`<h2>TCP, UDP und Ports</h2>
+<p>IP bringt ein Paket zum richtigen Rechner. Welches Programm es dort bekommt, entscheidet die Transportschicht über die <b>Portnummer</b> (16 Bit, 0 bis 65.535). Die zwei wichtigsten Transportprotokolle sind TCP und UDP.</p>
+<table class="stack"><thead><tr><th>Eigenschaft</th><th>TCP (Protokoll 6)</th><th>UDP (Protokoll 17)</th></tr></thead><tbody>
+<tr><td>Verbindung</td><td>wird vorher aufgebaut (Handschlag)</td><td>keine, einfach senden</td></tr>
+<tr><td>Zuverlässigkeit</td><td>bestätigt, wiederholt Verlorenes</td><td>keine Garantie</td></tr>
+<tr><td>Reihenfolge</td><td>wird wiederhergestellt</td><td>nicht garantiert</td></tr>
+<tr><td>Aufwand</td><td>höher, 20 Byte Header</td><td>gering, 8 Byte Header</td></tr>
+<tr><td>Beispiele</td><td>HTTPS (443), DNS bei großen Antworten (53)</td><td>DNS (53), NTP (123)</td></tr></tbody></table>
+<h3>Bekannte und kurzlebige Ports</h3>
+<p>Dienste lauschen auf festen, bekannten Ports. Der Client nimmt für seine Seite einen zufälligen <b>ephemeren</b> Port, die IANA empfiehlt dafür 49152–65535 (Betriebssysteme weichen teils ab).</p>
+<table class="stack"><thead><tr><th>Port</th><th>Dienst</th><th>Bezug</th></tr></thead><tbody>
+<tr><td><code>53</code></td><td>DNS</td><td>Caching-Nameserver des Basis-Consumers</td></tr>
+<tr><td><code>123</code></td><td>NTP</td><td>Zeitabgleich mit der zentralen TI</td></tr>
+<tr><td><code>443</code></td><td>HTTPS (TLS)</td><td>Clientschnittstelle und Fachdienste</td></tr>
+<tr><td><code>23</code>, <code>3389</code></td><td>Telnet, Remote Desktop</td><td>typische Ziele von Scans, ohne Freigabe verworfen</td></tr></tbody></table>
+<h3>Der Drei-Wege-Handschlag</h3>
+<div data-sim="tcp"></div>
+<h3>Das 5-Tupel</h3>
+<p>Eine Verbindung ist durch fünf Werte eindeutig: <b>Protokoll, Quell-IP, Quellport, Ziel-IP, Zielport</b>. Genau diese Werte prüft eine Firewall-Regel. Wenn du das 5-Tupel eines Pakets lesen kannst, kannst du jede Regel im Modul Firewall nachvollziehen.</p>
+<p><b>Bezug:</b> A_17417-01 lässt nur die Protokolle 1 (ICMP), 6 (TCP) und 17 (UDP) zu und verwirft nicht erlaubten Verkehr ohne Antwort. Ein Portscanner sieht dann "filtered" statt "closed" und lernt nichts über das System.</p>`},
+{k:'g-modell',t:'Schichtenmodell',h:()=>`<h2>Wo die Anforderungen im Netz wirken</h2>
+<p>Netzkommunikation ist in Schichten aufgebaut. Jede Schicht nutzt die darunter. Die meisten Basis-Consumer-AFOs wirken auf der Vermittlungsschicht (IP), die Firewall zusätzlich auf der Transportschicht (Ports).</p>
+<div data-sim="kap"></div>
+<div class="layers">
+<div><b>Anwendung</b><span>DNS, NTP, LDAP, SMTP/POP3 (KIM), HTTPS · <em>A_17498</em><em>A_17298</em><em>TLS-AFOs</em></span></div>
+<div><b>Transport</b><span>TCP (6), UDP (17), Ports wie 443 oder 53 · <em>A_17417-01</em></span></div>
+<div class="hot"><b>Vermittlung (IP)</b><span>Adressen, Routing, NAT, ICMP, Options · <em>A_17397-01</em><em>A_17405-01</em><em>A_17406-01</em><em>A_17415-01</em><em>A_17400-02</em></span></div>
+<div><b>Netzzugang</b><span>Ethernet, EtherType 0x0800/0x86DD · <em>GS-A_4009</em></span></div>
+</div>
+<p><b>Kapselung:</b> Eine Anwendung übergibt Daten an TCP, TCP setzt einen Header mit Ports davor, IP einen Header mit Adressen, Ethernet einen Frame-Header mit MAC-Adressen. Ein Router packt bis zur IP-Schicht aus, entscheidet und packt wieder ein. Eine Paketfilter-Firewall schaut zusätzlich in den TCP/UDP-Header.</p>
+<h3>Der Basis-Consumer als Router mit Firewall</h3>
+<p>Der Basis-Consumer hat eine LAN-Seite (Kundennetz, NET_CONSUMER) und eine WAN-Seite (SZZP zur TI und WANDA-Netze). Er verhält sich als IPv4-Router (A_17396), setzt Adressen per NAT um (A_17400-02) und filtert mit einer Firewall dazwischen (A_17417-01). Dazu bietet er eigene Dienste: Kryptografie, LDAP-Proxy, DNS, KIM-Clientmodul.</p>`},
+{k:'g-header',t:'IPv4-Header',h:()=>`<h2>Der IPv4-Header, Feld für Feld</h2>
+<p>Jedes IPv4-Paket beginnt mit diesem Header (RFC 791). Eine Zeile sind 32 Bit. Tippe auf ein Feld: rot markierte Felder spielen in den Basis-Consumer-AFOs eine Rolle.</p>
+<p>Was mit diesen Feldern geprüft wird, kannst du im <a href="#pruef">Paket-Prüfstand</a> selbst ausprobieren.</p>
+<div class="scroll"><div class="bits">${Array.from({length:32},(_, i)=>`<span>${i%4===0?i:''}</span>`).join('')}</div><div class="hdr" id="hdr"></div></div>
+<div class="fieldinfo" id="fi" aria-live="polite"><h4>Feld wählen</h4><p class="src">Tippe auf ein Feld im Header.</p></div>
+<h3>Wichtige Zahlen</h3>
+<ul><li>Mindestlänge 20 Byte (IHL = 5). Mit Options bis 60 Byte (IHL = 15).</li><li>Protocol 1 = ICMP, 6 = TCP, 17 = UDP, 47 = GRE, 50 = ESP, 89 = OSPF.</li><li>TTL wird an jedem Router um 1 verringert; bei 0 wird verworfen (ICMP Typ 11).</li></ul>`,init:initHeader},
+{k:'g-adressen',t:'Adressen, Subnetze, NAT',h:()=>`<h2>Adressen, Subnetze und NAT</h2>
+<p>Eine IPv4-Adresse hat 32 Bit, geschrieben als vier Zahlen von 0 bis 255. Das <b>Präfix</b> (z. B. /26) sagt, wie viele Bit von vorn das Netz bezeichnen; der Rest adressiert Hosts. GS-A_4759-02 verlangt etwa, dass Systeme Richtung SZZP Adressen aus dem zugewiesenen <b>/26-Block</b> nutzen: 64 Adressen, davon 62 für Hosts.</p>
+<div data-sim="nat"></div>
+<div class="tool"><h3>Subnetz-Rechner</h3><div class="row"><label>Adresse/Präfix<input id="snIn" value="10.30.9.64/26" spellcheck="false"></label><button class="btn" id="snGo" type="button">Berechnen</button></div><div class="out" id="snOut"></div></div>
+<h3>Private Adressen</h3>
+<p>RFC 1918 reserviert <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> und <code>192.168.0.0/16</code> für interne Netze. Kundennetze nutzen oft solche Bereiche, die sich zwischen Organisationen überschneiden können.</p>
+<h3>NAT (A_17400-02)</h3>
+<p>Network Address Translation schreibt beim Weiterleiten die Quelladresse um. Der Basis-Consumer setzt laut Spezifikation für TI- und WANDA-Bereiche NAT nach RFC 3022 um; die äußere Adresse ("Global Address") stammt aus dem AZPD-Adresspool. Die TI sieht dadurch nur geprüfte Adressen, und überlappende Kundennetze stören nicht.</p>
+<div class="scroll"><table><thead><tr><th>Richtung</th><th>Quelle vorher</th><th>Quelle nachher</th><th>Ziel</th></tr></thead><tbody>
+<tr><td>Client → offener Fachdienst</td><td><code>10.20.0.23:51544</code></td><td><code>10.30.9.70:40001</code></td><td><code>10.41.2.9:443</code></td></tr>
+<tr><td>Antwort zurück</td><td><code>10.41.2.9:443</code></td><td>Ziel wird zurück übersetzt</td><td><code>10.20.0.23:51544</code></td></tr></tbody></table></div>
+<p class="src">Beispieladressen. Die NAT-Tabelle merkt sich je Verbindung die Zuordnung.</p>`,init:initSubnet},
+{k:'g-routing',t:'Routing',h:()=>`<h2>Routing: Wie der nächste Hop gewählt wird</h2>
+<p>Für jedes Paket sucht der Router in seiner Tabelle die Route, deren Netz die Zieladresse enthält. Passen mehrere, gewinnt die <b>längste Präfix-Übereinstimmung</b> (longest prefix match): /24 schlägt /16, weil es genauer ist.</p>
+<div data-sim="route"></div>
+<div class="tool"><h3>Routing-Tabelle durchsuchen (Beispiel)</h3>
+<div class="rt" style="background:var(--blue)">10.40.0.0/16   → SZZP      static
+10.40.1.0/24   → SZZP-2    static
+10.41.0.0/16   → SZZP      static
+10.50.0.0/16   → SZZP      static
+10.20.0.0/16   → LAN-GW    static
+(keine Default-Route)</div>
+<div class="row" style="margin-top:10px"><label>Zieladresse<input id="lpIn" value="10.40.1.5" spellcheck="false"></label><button class="btn" id="lpGo" type="button">Route suchen</button></div><div class="out" id="lpOut"></div></div>
+<h3>Statisch oder dynamisch</h3>
+<p>Statische Routen trägt ein Administrator ein (A_17430 verlangt, dass das geht; A_17474-01, dass man sie anzeigen kann). Dynamische Protokolle wie RIP, OSPF und BGP lernen Routen von Nachbarn. Das ist beim Basis-Consumer verboten (<a href="#a17406">A_17406-01</a>).</p>
+<h3>IPv4-Router nach RFC 1812 (A_17396)</h3>
+<p>RFC 1812 beschreibt, was ein ordentlicher IPv4-Router tun muss: TTL verringern, Header-Prüfsumme neu berechnen, bei Problemen passende ICMP-Meldungen erzeugen, ungültige Adressen nicht weiterleiten. A_17396 verlangt dieses Verhalten inklusive der Ergänzungen aus RFC 2644 (u. a. keine gerichteten Broadcasts weiterleiten).</p>`,init:initLPM},
+{k:'g-firewall',t:'Firewall',h:()=>`<h2>Firewall: Paketfilter verstehen</h2>
+<div class="cards">
+<div class="card"><h3>Zustandslos</h3><p>Jedes Paket wird einzeln gegen die Regeln geprüft. Für Antworten braucht man eigene Regeln.</p></div>
+<div class="card"><h3>Zustandsbehaftet (stateful)</h3><p>Die Firewall merkt sich Verbindungen. Antworten auf erlaubte Anfragen passieren automatisch ("established").</p></div>
+<div class="card"><h3>Application Level Gateway</h3><p>Versteht ein Anwendungsprotokoll und filtert auf dessen Ebene. gemSpec_Net nennt Paketfilter und ALGs gemeinsam.</p></div>
+</div>
+<h3>Ingress und Egress (GS-A_4053)</h3>
+<p>Ingress-Filter prüfen, was hereinkommt; Egress-Filter, was hinausgeht. Beides ist nötig: Egress verhindert etwa, dass ein kompromittiertes System Daten nach außen schickt oder gefälschte Absenderadressen nutzt.</p>
+<h3>Default deny (GS-A_4054)</h3>
+<p>Nur spezifizierter, erlaubter Verkehr passiert, alles andere ist verboten. Der Basis-Consumer verschärft das mit <a href="#a17417">A_17417-01</a> (nur ICMP 8/0, UDP, TCP und unerlässliche Ports).</p>
+<h3>DROP oder REJECT</h3>
+<table class="stack"><thead><tr><th></th><th>DROP</th><th>REJECT</th></tr></thead><tbody>
+<tr><td>Antwort an den Absender</td><td>keine</td><td>ICMP Unreachable oder TCP-Reset</td></tr>
+<tr><td>Sicht für einen Scanner</td><td>"filtered"</td><td>"closed"</td></tr>
+<tr><td>Basis-Consumer</td><td class="ok">gefordert</td><td class="no">nicht erlaubt</td></tr></tbody></table>
+<h3>Reihenfolge zählt</h3>
+
+<p>Regeln werden von oben nach unten geprüft, die erste passende gewinnt. Eine zu breite Regel weit oben macht spätere, genauere Regeln wirkungslos. Gute Regelwerke stehen von spezifisch nach allgemein, mit der Default-Policy am Ende.</p>
+<div data-sim="fw"></div>`},
+{k:'g-icmp',t:'ICMP',h:()=>`<h2>ICMP: die Kontrollnachrichten von IP</h2>
+<p>ICMP (Protokoll 1) transportiert Fehler- und Diagnosemeldungen. Es hat keine Ports, sondern <b>Typen</b>. gemSpec_Net erlaubt für Paketfilter allgemein sechs Typen (GS-A_4884); der Basis-Consumer schränkt mit A_17417-01 auf zwei ein.</p>
+<div data-sim="pmtud"></div>
+<table class="stack"><thead><tr><th>Typ</th><th>Bedeutung</th><th>GS-A_4884</th><th>Basis-Consumer</th></tr></thead><tbody>
+<tr><td>0</td><td>Echo Reply (ping-Antwort)</td><td class="ok">erlaubt</td><td class="ok">erlaubt</td></tr>
+<tr><td>3</td><td>Destination Unreachable</td><td class="ok">erlaubt</td><td class="no">nein</td></tr>
+<tr><td>5</td><td>Redirect</td><td class="ok">erlaubt</td><td class="no">nein</td></tr>
+<tr><td>8</td><td>Echo Request (ping)</td><td class="ok">erlaubt</td><td class="ok">erlaubt</td></tr>
+<tr><td>11</td><td>Time Exceeded (TTL abgelaufen)</td><td class="ok">erlaubt</td><td class="no">nein</td></tr>
+<tr><td>12</td><td>Parameter Problem</td><td class="ok">erlaubt</td><td class="no">nein</td></tr></tbody></table>
+<h3>Path MTU Discovery (GS-A_4832)</h3>
+<p>Jede Leitung hat eine maximale Paketgröße (MTU, bei Ethernet 1500 Byte). Bei PMTUD schickt ein Sender Pakete mit "Don't Fragment"-Flag. Ist ein Paket zu groß, meldet ein Router ICMP Typ 3, Code 4 ("Fragmentation needed") mit der passenden MTU zurück. GS-A_4832 verlangt, dass PMTUD im Netz funktioniert.</p>
+<p class="note">Prüffrage für das Gutachten (meine Beobachtung, keine gematik-Aussage): A_17417-01 lässt nur ICMP 8/0 zu, PMTUD braucht Typ 3. Wie der Basis-Consumer beides zusammenbringt, z. B. über MSS-Clamping oder eine feste MTU, sollte der Hersteller bzw. Anbieter erklären können.</p>`},
+{k:'g-dns',t:'DNS',h:()=>`<h2>DNS im Basis-Consumer</h2>
+<p>DNS übersetzt Namen in Adressen. Der Basis-Consumer betreibt dafür einen eigenen <b>rekursiven Caching-Nameserver</b> (A_17498): Clients fragen ihn, er holt die Antwort und merkt sie sich für eine Weile (TTL des Eintrags).</p>
+<div data-sim="dns"></div>
+<ol class="steps">
+<li>Ein interner Dienst fragt über den Stub-Resolver immer den eigenen Caching-Nameserver (A_17500).</li>
+<li>Der Nameserver schaut in seinen Cache. Treffer: sofort antworten.</li>
+<li>Kein Treffer: Er leitet je nach Namensraum weiter (A_17499): TI-Namen an DNS_SERVERS_TI, Bestandsnetze an deren Server, die lokale Domain an DNS_SERVERS_CONSUMER.</li>
+<li>Die Antwort wird gecacht und an den Fragenden zurückgegeben.</li></ol>
+<p><b>Dienstlokalisierung:</b> Über DNS-SRV- und TXT-Einträge findet der Basis-Consumer den Konfigurationsdienst KSR (A_17576). Von dort lädt er täglich per TLS die Infrastruktur-Konfiguration inklusive <code>Bestandsnetze.xml</code> (A_17574).</p>
+<p><b>Netz-Bezug:</b> DNS läuft über UDP und TCP Port 53. Im Regelwerk braucht es deshalb eine begründete Freigabe vom Basis-Consumer zu den zuständigen DNS-Servern, aber keine direkte DNS-Verbindung von Clients in die TI.</p>`},
+{k:'g-zeit',t:'Zeit und NTP',h:()=>`<h2>Zeit und NTP</h2>
+<p>Zertifikate haben Gültigkeitszeiträume, Logs Zeitstempel, TLS prüft Zeiten. Geht die Uhr falsch, scheitern Prüfungen oder Logs werden wertlos. Der Basis-Consumer synchronisiert seine Zeit mit der zentralen TI (A_17298) über NTPv4 (GS-A_3934, GS-A_3937).</p>
+<div data-sim="ntp"></div>
+<p>A_17485 legt fest, wie genau die Uhr ohne Synchronisation ("Freilauf") bleiben muss: höchstens ±20 ppm (parts per million) Abweichung gegenüber einer Referenzuhr.</p>
+<div class="tool"><h3>Drift-Rechner</h3><div class="row"><label>Abweichung in ppm<input id="ppm" type="number" value="20" min="0" step="1"></label><label>Tage im Freilauf<input id="days" type="number" value="20" min="0" step="1"></label><button class="btn" id="ppmGo" type="button">Berechnen</button></div><div class="out" id="ppmOut"></div></div>
+<p>Rechnung: Abweichung = ppm × 10⁻⁶ × Sekunden. 20 Tage haben 1.728.000 Sekunden, mal 20 × 10⁻⁶ ergibt 34,56 Sekunden. Diesen Wert nennt auch die Spezifikation.</p>`,init:initPPM},
+{k:'g-tls',t:'TLS',h:()=>`<h2>TLS: verschlüsselte Verbindungen</h2>
+<p>TLS sitzt über TCP und schützt Verbindungen vor Mitlesen und Verändern. Der Produkttypsteckbrief enthält dazu mehrere AFOs, die der Hersteller im Produktgutachten oder Produkttest nachweist.</p>
+<div data-sim="tls"></div>
+<table class="stack"><thead><tr><th>Version</th><th>Status</th><th>AFO</th></tr></thead><tbody>
+<tr><td>TLS 1.1</td><td class="no">nicht erlaubt</td><td><code>A_18464</code></td></tr>
+<tr><td>TLS 1.2</td><td class="ok">unterstützt</td><td><code>GS-A_4385</code></td></tr>
+<tr><td>TLS 1.3</td><td class="ok">unterstützt</td><td><code>A_18467</code></td></tr></tbody></table>
+<p class="src">Status vereinfacht nach den AFO-Titeln; Details in gemSpec_Krypt.</p>
+<ol class="steps">
+<li>Client Hello: Der Client nennt TLS-Versionen und Verfahren, die er kann.</li>
+<li>Server Hello und Zertifikat: Der Server wählt Version und Verfahren und schickt sein Zertifikat.</li>
+<li>Prüfung: Der Client prüft Zertifikatskette, Gültigkeit, Sperrstatus und ob der Name passt (GS-A_4662, GS-A_4663, GS-A_5077, KOM-LE-A_2075-03).</li>
+<li>Schlüsseltausch: Beide leiten einen gemeinsamen Sitzungsschlüssel ab.</li>
+<li>Verschlüsselte Daten fließen, z. B. SMTP oder POP3 zum KIM-Clientmodul (KOM-LE-A_2066, KOM-LE-A_2067).</li></ol>
+<p>Im Anbieter-Gutachten taucht TLS indirekt auf: A_24025 fordert authentisierte, vertrauliche und integritätsgeschützte Kommunikation zum HSM, A_24026 betrifft die Schlüssel der KIM-CM-TLS-Zertifikate.</p>`}
+];
+
+
+/* ================= Lernpfad: Stufen und Modul-Metadaten =================
+   Neues Modul: Eintrag in G (oder A) anlegen, Schlüssel in LEVELS eintragen, optional META ergänzen. */
+const LEVELS=[
+ {n:1,t:'Fundament',d:'Bits, Netze und Pakete. Kein Vorwissen nötig.',m:['b-bits','b-netz','b-pakete']},
+ {n:2,t:'Wie Pakete reisen',d:'Schichten, TCP und UDP, der IP-Header, Adressen und Routing.',m:['g-modell','b-tcp','g-header','g-adressen','g-routing']},
+ {n:3,t:'Schutz und Kontrolle',d:'Wie eine Firewall filtert und welche Rolle ICMP spielt.',m:['g-firewall','g-icmp']},
+ {n:4,t:'Dienste im Netz',d:'DNS, Zeit und TLS: was der Basis-Consumer anbietet und nutzt.',m:['g-dns','g-zeit','g-tls']},
+ {n:5,t:'Der Basis-Consumer',d:'Was das Produkt ist, woraus es besteht, wie es zugelassen wird und welche Stände gelten.',m:['bc-was','bc-zul','bc-rel']},
+ {n:6,t:'Die Gutachten-AFOs',d:'Die sechs Netz-Anforderungen im Anbieter-Sicherheitsgutachten.',m:['a17405','a17397','a17415','a17406','a17417','a17424']},
+ {n:7,t:'Anwenden und Nachschlagen',d:'Übersichtskarte, Paket-Prüfstand und Katalog aller Netz-AFOs.',m:['karte','pruef','katalog'],ref:true}];
+const AG=['Die Anforderung in eigenen Worten erklären','Den Ablauf im Netz Schritt für Schritt nachvollziehen','Sagen, welche Nachweise ein Gutachter erwarten dürfte'];
+const META={
+ 'b-bits':{min:10,goals:['Bit, Byte und Oktett unterscheiden','Eine Zahl von 0 bis 255 binär und hexadezimal schreiben','Erklären, warum eine IPv4-Adresse 32 Bit hat'],pre:[],
+  quiz:[{q:'Welchen Wert hat das Byte 1000 0001?',a:['129','128','257','81'],c:0,e:'128 + 1 = 129. Das linke Bit hat den Stellenwert 128, das rechte 1.'},{q:'Wie viele Bit hat eine IPv6-Adresse?',a:['32','64','128','48'],c:2,e:'16 Byte × 8 = 128 Bit. IPv4 hat 32 Bit, eine MAC-Adresse 48 Bit.'}]},
+ 'b-netz':{min:12,goals:['LAN, WAN und geschlossenes Netz unterscheiden','Switch, Router und Firewall nach Aufgabe einordnen','Erklären, wozu Gateway und ARP da sind'],pre:['b-bits'],
+  quiz:[{q:'Ein Rechner will 10.41.2.9 erreichen, sein eigenes Netz ist 10.20.0.0/24. Wohin schickt er den Frame?',a:['Direkt an 10.41.2.9','An sein Standard-Gateway','An alle Rechner im Netz','An den DNS-Server'],c:1,e:'Das Ziel liegt außerhalb des eigenen Netzes. Er fragt per ARP nach der MAC des Gateways und schickt den Frame dorthin.'},{q:'Welches Gerät verbindet verschiedene IP-Netze?',a:['Switch','Router','Netzwerkkarte','Repeater'],c:1,e:'Ein Router arbeitet auf Schicht 3 mit IP-Adressen und verbindet Netze. Ein Switch bleibt im selben Netz.'}]},
+ 'b-pakete':{min:12,goals:['Paket- und Leitungsvermittlung unterscheiden','Header und Nutzdaten auseinanderhalten','MTU und MSS berechnen und erklären'],pre:['b-netz'],
+  quiz:[{q:'Ethernet-MTU 1500, IPv4- und TCP-Header je 20 Byte. Wie viele Nutzdaten passen in ein Paket?',a:['1500','1480','1460','1440'],c:2,e:'1500 − 20 − 20 = 1460 Byte. Das ist die übliche MSS.'},{q:'Welche Adresse ändert sich an jedem Router?',a:['Ziel-IP','Quell-IP','Zielport','MAC-Adresse'],c:3,e:'Der Router packt das Paket in einen neuen Frame mit neuen MAC-Adressen. Die IP-Adressen bleiben (außer bei NAT).'}]},
+ 'b-tcp':{min:15,goals:['TCP und UDP vergleichen','Bekannte und ephemere Ports unterscheiden','Den Drei-Wege-Handschlag und das 5-Tupel erklären'],pre:['b-pakete','g-modell'],
+  quiz:[{q:'Ein Scanner schickt ein SYN an einen Port und bekommt gar keine Antwort. Wie nennt er den Port?',a:['open','closed','filtered','reset'],c:2,e:'Keine Antwort heißt "filtered": eine Firewall hat still verworfen, wie A_17417-01 es vorsieht. Ein RST hieße "closed".'},{q:'Welche Werte bilden das 5-Tupel?',a:['Protokoll, Quell-IP, Quellport, Ziel-IP, Zielport','MAC, IP, Port, TTL, Länge','Version, IHL, TTL, Protokoll, Prüfsumme','Datum, Uhrzeit, Regel, Aktion, Benutzer'],c:0,e:'Diese fünf Werte identifizieren eine Verbindung und sind die Grundlage jeder Firewall-Regel.'}]},
+ 'g-modell':{min:10,goals:['Die Schichten von Anwendung bis Bitübertragung benennen','Kapselung erklären','Jeder Netz-AFO eine Schicht zuordnen'],pre:['b-pakete'],
+  quiz:[{q:'Auf welcher Schicht arbeiten die meisten Netz-AFOs des Basis-Consumers?',a:['Anwendung','Vermittlung (IP)','Bitübertragung','Darstellung'],c:1,e:'IPv4-only, Source Route, Routing und NET_TI_ZENTRAL betreffen die IP-Schicht. Die Firewall schaut zusätzlich auf Ports (Transport).'},{q:'Was passiert bei der Kapselung?',a:['Daten werden verschlüsselt','Jede Schicht setzt ihren Header davor','Pakete werden komprimiert','Header werden entfernt'],c:1,e:'Beim Senden fügt jede Schicht einen Header hinzu, beim Empfang wird er Schicht für Schicht entfernt.'}]},
+ 'g-header':{min:12,goals:['Die Felder des IPv4-Headers benennen','Version, IHL, Protocol und Options lesen','Felder zeigen, die für die AFOs entscheidend sind'],pre:['b-bits','g-modell'],
+  quiz:[{q:'IHL = 8. Was folgt daraus?',a:['Der Header ist 32 Byte lang und enthält Options','Das Paket ist IPv6','TTL ist 8','Das Paket ist fragmentiert'],c:0,e:'IHL zählt 32-Bit-Worte: 8 × 4 = 32 Byte, also 12 Byte Options. Ein Hinweis auf z. B. LSRR (A_17397-01).'},{q:'Welcher Protocol-Wert steht für UDP?',a:['1','6','17','89'],c:2,e:'1 = ICMP, 6 = TCP, 17 = UDP, 89 = OSPF.'}]},
+ 'g-adressen':{min:15,goals:['CIDR-Präfixe lesen und Netzgrenzen berechnen','Private Adressbereiche erkennen','NAT und seine Tabelle erklären'],pre:['b-bits','g-header'],
+  quiz:[{q:'Wie viele Adressen umfasst ein /24-Netz?',a:['24','254','256','65.536'],c:2,e:'32 − 24 = 8 Host-Bits, 2⁸ = 256 Adressen (davon 254 für Hosts nutzbar).'},{q:'Was macht NAT nach A_17400-02 beim Weg vom Client zum Fachdienst?',a:['Es verschlüsselt das Paket','Es schreibt die Quelladresse auf eine Adresse aus dem TI-Pool um','Es ändert den Zielport auf 443','Es löscht die Options'],c:1,e:'Der Fachdienst sieht die umgeschriebene Adresse, die Antwort wird über die NAT-Tabelle zurückübersetzt.'}]},
+ 'g-routing':{min:12,goals:['Eine Routing-Tabelle lesen','Longest Prefix Match anwenden','Statisches und dynamisches Routing unterscheiden'],pre:['g-adressen'],
+  quiz:[{q:'Ziel 10.40.1.7. Routen 10.40.0.0/16 und 10.40.1.0/24 passen beide. Welche gewinnt?',a:['/16','/24','Die zuerst eingetragene','Beide abwechselnd'],c:1,e:'Longest Prefix Match: Die spezifischere Route mit dem längeren Präfix gewinnt.'},{q:'Warum verbietet A_17406-01 dynamisches Routing?',a:['Es ist zu langsam','Fremde könnten Routen einschleusen und Verkehr umleiten','Es braucht IPv6','Es verbraucht zu viel Speicher'],c:1,e:'Route Injection: Ein Fremdrouter könnte "bessere" Routen anbieten und Verkehr über sich leiten.'}]},
+ 'g-firewall':{min:15,goals:['Eine Regel nach 5-Tupel lesen','Erklären, warum die Reihenfolge der Regeln zählt','Default deny und zustandsbehaftete Filter erklären'],pre:['b-tcp','g-routing'],
+  quiz:[{q:'Was gilt bei "first match"?',a:['Die letzte passende Regel entscheidet','Die erste passende Regel entscheidet','Alle passenden Regeln werden kombiniert','Die strengste Regel entscheidet'],c:1,e:'Die Firewall prüft von oben nach unten und stoppt bei der ersten passenden Regel.'},{q:'Was bedeutet Default deny?',a:['Alles ist erlaubt, außer es ist verboten','Alles ist verboten, außer es ist ausdrücklich erlaubt','Nur ICMP ist verboten','Nur Administratoren dürfen Regeln ändern'],c:1,e:'Ohne passende Freigabe wird verworfen. So arbeitet A_17417-01.'}]},
+ 'g-icmp':{min:10,goals:['ICMP-Typen 0, 3, 8 und 11 kennen','Path MTU Discovery erklären','Die Folge eines ICMP-Filters einschätzen'],pre:['g-header','g-firewall'],
+  quiz:[{q:'Welche ICMP-Typen erlaubt A_17417-01?',a:['0 und 8','3 und 11','alle','keine'],c:0,e:'Nur Echo Reply (0) und Echo Request (8).'},{q:'Was passiert, wenn ICMP Typ 3 Code 4 gefiltert wird und ein Weg eine kleinere MTU hat?',a:['Nichts','Große Pakete kommen nicht an ("PMTU Black Hole")','Die Verbindung wird schneller','Der Router fragmentiert trotz DF'],c:1,e:'Der Sender erfährt nie, dass er kleinere Pakete schicken muss. Gegenmittel z. B. MSS-Clamping.'}]},
+ 'g-dns':{min:10,goals:['Erklären, wie ein Name zur Adresse wird','Den Caching-Nameserver und seine Weiterleitungsziele beschreiben','TTL und Cache verstehen'],pre:['b-tcp'],
+  quiz:[{q:'Wen fragt ein interner Dienst des Basis-Consumers nach einer Adresse?',a:['Direkt das Internet','Den eigenen Caching-Nameserver','Den Client','Den NTP-Server'],c:1,e:'A_17500: Interne Dienste nutzen den eigenen Caching-Nameserver als Stub-Resolver.'},{q:'Auf welchem Port arbeitet DNS?',a:['53','123','443','25'],c:0,e:'DNS nutzt UDP und TCP Port 53.'}]},
+ 'g-zeit':{min:8,goals:['Erklären, warum genaue Zeit für Sicherheit wichtig ist','Offset und Delay bei NTP berechnen','Drift in ppm umrechnen'],pre:['b-tcp'],
+  quiz:[{q:'20 ppm Abweichung über 20 Tage ergeben etwa …',a:['0,35 s','3,5 s','34,56 s','345 s'],c:2,e:'20 × 10⁻⁶ × 1.728.000 s = 34,56 s.'},{q:'Welcher Port wird für NTP genutzt?',a:['UDP 123','TCP 443','UDP 53','TCP 22'],c:0,e:'NTP läuft über UDP Port 123.'}]},
+ 'g-tls':{min:12,goals:['Den TLS-Handshake in Schritten erklären','Erlaubte und verbotene TLS-Versionen nennen','Zertifikatsprüfungen aufzählen'],pre:['b-tcp'],
+  quiz:[{q:'Welche TLS-Version ist nach A_18464 nicht erlaubt?',a:['TLS 1.1','TLS 1.2','TLS 1.3','keine'],c:0,e:'TLS 1.1 ist ausgeschlossen, 1.2 und 1.3 werden unterstützt.'},{q:'Was prüft der Client am Serverzertifikat?',a:['Nur die Farbe des Logos','Kette, Gültigkeit, Sperrstatus und Namen','Nur das Ablaufdatum','Die MAC-Adresse des Servers'],c:1,e:'Siehe GS-A_4663, GS-A_5077: Ist eine Prüfung negativ, wird die Verbindung abgebrochen.'}]},
+ 'bc-was':{min:15,goals:['Zweck und Einsatz des Basis-Consumers beschreiben','Seine Bestandteile und Dienste aufzählen','Die Netzsegmente rund um den Basis-Consumer zuordnen'],pre:['b-netz','g-routing'],
+  quiz:[{q:'Wofür ist der Basis-Consumer laut Spezifikation gedacht?',a:['Für den Zugriff auf alle TI-Fachanwendungen','Für die KIM-Kommunikation berechtigter Organisationen aus einem Rechenzentrum','Als Kartenterminal in der Arztpraxis','Als Ersatz für den VPN-Zugangsdienst'],c:1,e:'Er realisiert den RZ-Consumer für die KIM-Kommunikation. Fachmodule und Zugriff auf Fachanwendungen enthält er nicht.'},{q:'Wo muss privates Schlüsselmaterial liegen (A_17598)?',a:['In einer Datei auf dem Server','In einem geprüften HSM (FIPS 140-2 Level 3 oder CC EAL 4)','Auf einem USB-Stick','Im DNS'],c:1,e:'A_17598 verlangt ein entsprechend geprüftes Hardware-Sicherheitsmodul.'}]},
+ 'bc-zul':{min:15,goals:['Produkt- und Anbieterzulassung unterscheiden','Die Rolle von Steckbrief und Prüfverfahren erklären','Den Ablauf einer Anbieterzulassung in Schritten wiedergeben'],pre:['bc-was'],
+  quiz:[{q:'Was muss vor der Anbieterzulassung des Basis-Consumers vorliegen?',a:['Nichts','Die Produktzulassung und die Bestätigung des Sicherheitsgutachtens','Nur ein Betriebshandbuch','Eine BSI-Zertifizierung des Rechenzentrums'],c:1,e:'Laut gemZul_Anbieter (Tab. 1 und 3) sind Produktzulassung und Bestätigung des Sicherheitsgutachtens vorausgesetzt.'},{q:'Wie lange hat die Zulassungsstelle nach Eingang aller Nachweise für die Entscheidung?',a:['höchstens vier Wochen (einmal um vier Wochen verlängerbar)','eine Woche','sechs Monate','keine Frist'],c:0,e:'gemZul_Anbieter Kap. 2.4.'}]},
+ 'bc-rel':{min:8,goals:['Die aktuell gültigen Dokumentstände benennen','Wissen, wo Releases und Steckbriefe veröffentlicht werden','Einordnen, was zu Fristen öffentlich bekannt ist'],pre:['bc-zul'],
+  quiz:[{q:'Wo veröffentlicht die gematik Spezifikationen und Steckbriefe?',a:['Nur per E-Mail','Auf gemspec.gematik.de und im Fachportal','In einer App','Gar nicht öffentlich'],c:1,e:'Spezifikationen und Steckbriefe stehen auf gemspec.gematik.de, Verfahrensbeschreibungen im Fachportal.'}]},
+ 'a17405':{min:10,goals:AG,pre:['b-bits','g-header']},
+ 'a17397':{min:10,goals:AG,pre:['g-header']},
+ 'a17415':{min:12,goals:AG,pre:['g-adressen','g-routing']},
+ 'a17406':{min:10,goals:AG,pre:['g-routing']},
+ 'a17417':{min:15,goals:AG,pre:['b-tcp','g-firewall','g-icmp']},
+ 'a17424':{min:8,goals:AG,pre:['g-firewall']}
+};
+let DONE=new Set();try{DONE=new Set(JSON.parse(localStorage.getItem('bc-done')||'[]'))}catch(_){}
+const isDone=k=>DONE.has(k);
+const saveDone=()=>{try{localStorage.setItem('bc-done',JSON.stringify([...DONE]))}catch(_){}};
+const LEARN=LEVELS.filter(l=>!l.ref).flatMap(l=>l.m);
+const LV={};LEVELS.forEach(l=>l.m.forEach((k,i)=>LV[k]={l,i}));
+const lvPct=l=>{const m=l.m.filter(k=>LEARN.includes(k));return m.length?m.filter(isDone).length/m.length:0};
+
+/* Werkzeuge der Fundament-Module */
+function initBits(){const W=[128,64,32,16,8,4,2,1],h=$('bits');let v=[0,0,1,0,1,0,1,0];
+ const draw=()=>{h.innerHTML=W.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!v[i]}" aria-label="Bit mit Wert ${w}"><b>${v[i]}</b><small>${w}</small></button>`).join('');
+  const d=v.reduce((a,b,i)=>a+b*W[i],0);$('bitOut').textContent=`Binär ${v.slice(0,4).join('')} ${v.slice(4).join('')}  =  Dezimal ${d}  =  Hex 0x${d.toString(16).toUpperCase().padStart(2,'0')}\nRechnung: ${W.filter((w,i)=>v[i]).join(' + ')||'0'} = ${d}`};
+ h.onclick=e=>{const b=e.target.closest('button');if(!b)return;v[+b.dataset.i]^=1;draw();h.querySelector(`[data-i="${b.dataset.i}"]`).focus()};draw();
+ const ip=()=>{const p=$('bIp').value.trim().split('.');if(p.length!==4||p.some(x=>!/^\d{1,3}$/.test(x)||+x>255)){$('bIpOut').textContent='Bitte vier Zahlen von 0 bis 255, getrennt durch Punkte.';return}
+  $('bIpOut').textContent=p.map(x=>(+x).toString(2).padStart(8,'0')).join('.')+`\n${p.map(x=>('0x'+(+x).toString(16).toUpperCase().padStart(2,'0'))).join(' ')}\nAls eine 32-Bit-Zahl: ${p.reduce((a,x)=>a*256+ +x,0).toLocaleString('de-DE')}`};
+ $('bIp').oninput=ip;ip()}
+function initPkt(){const go=()=>{const D=Math.max(1,+$('pkD').value||1),Mt=Math.max(68,+$('pkM').value||68),H=+$('pkH').value,P=Mt-H;
+  if(P<=0){$('pkOut').textContent='Die MTU muss größer als der Header sein.';$('pkV').innerHTML='';return}
+  const n=Math.ceil(D/P),last=D-(n-1)*P,tot=D+n*H,eff=D/tot*100;
+  $('pkOut').textContent=`Nutzdaten je Paket: ${Mt} − ${H} = ${P} Byte\nPakete: ⌈${D} / ${P}⌉ = ${n} (letztes Paket ${last} Byte Nutzdaten)\nÜbertragen insgesamt: ${tot.toLocaleString('de-DE')} Byte, davon ${(n*H).toLocaleString('de-DE')} Byte Header\nEffizienz: ${eff.toLocaleString('de-DE',{maximumFractionDigits:1})} %`;
+  const show=Math.min(n,60),sc=200/Mt;$('pkV').innerHTML=Array.from({length:show},(_,i)=>{const pl=i===n-1?last:P,w=(pl+H)*sc;return `<i style="width:${Math.max(6,w)}px;--h:${H*sc}px"></i>`}).join('')+(n>show?`<span class="src">… und ${n-show} weitere</span>`:'')};
+ ['pkD','pkM','pkH'].forEach(id=>$(id).oninput=go);go()}
+
+/* ================= Sequenz-Simulator ================= */
+function seqSim(host,cfg){
+ const o={};(cfg.opts||[]).forEach(x=>o[x.id]=x.c[0][0]);
+ let i=0,msgs=[],tm=null;
+ host.innerHTML=`<div class="sim">${cfg.title?`<p class="simtitle">${esc(cfg.title)}</p>`:''}${(cfg.opts||[]).length?`<div class="simbar">${cfg.opts.map(x=>`<label>${esc(x.l)}<select data-o="${x.id}">${x.c.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select></label>`).join('')}</div>`:''}<div class="scroll"><svg class="seq" role="img" aria-label="Ablaufdiagramm"></svg></div><div class="simstate" aria-live="polite"></div><div class="simctl"><button type="button" data-a="prev">← Zurück</button><button type="button" class="pri" data-a="next">Weiter →</button><button type="button" data-a="play">Abspielen</button><button type="button" data-a="reset">Von vorn</button><span></span></div></div>`;
+ const svg=host.querySelector('svg'),st=host.querySelector('.simstate'),pos=host.querySelector('.simctl span');
+ const stop=()=>{clearInterval(tm);tm=null;host.querySelector('[data-a=play]').textContent='Abspielen'};
+ function rebuild(){stop();msgs=cfg.build(o);i=0;draw()}
+ function draw(){
+  const n=cfg.actors.length,W=780,x0=80,dx=(W-160)/Math.max(1,n-1),X=j=>x0+j*dx,H=74+msgs.length*48;
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
+  cfg.actors.forEach((a,j)=>{s+=`<line class="life" x1="${X(j)}" y1="44" x2="${X(j)}" y2="${H-6}"/><g class="act"><rect x="${X(j)-72}" y="6" width="144" height="36" rx="8"/><text x="${X(j)}" y="29" text-anchor="middle">${esc(a)}</text></g>`});
+  msgs.slice(0,i).forEach((m,k)=>{const y=78+k*48,cur=k===i-1?' cur':'';
+   if(m.k==='note'){const x=X(m.f),w=Math.min(300,Math.max(120,m.l.length*7+20)),bx=Math.min(Math.max(4,x-w/2),W-w-4);s+=`<g class="nt${cur}"><rect x="${bx}" y="${y-18}" width="${w}" height="28" rx="6"/><text x="${bx+w/2}" y="${y+1}" text-anchor="middle">${esc(m.l)}</text></g>`;return}
+   const x1=X(m.f),x2t=X(m.t),dir=x2t>x1?1:-1,x2=m.k==='drop'?x1+(x2t-x1)*.55:x2t-dir*6;
+   const cls=m.k==='drop'?'drop':m.k==='warn'?'warn':m.k==='back'?'back':'ok';
+   s+=`<g class="${cur}"><line class="m ${cls}" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+   if(m.k!=='drop')s+=`<path class="m ${cls}" d="M${x2-dir*9} ${y-6} L${x2} ${y} L${x2-dir*9} ${y+6}" style="stroke-dasharray:none"/>`;
+   else s+=`<path class="x" d="M${x2-7} ${y-7} L${x2+7} ${y+7} M${x2+7} ${y-7} L${x2-7} ${y+7}"/>`;
+   s+=`<text class="lb" x="${(x1+(m.k==='drop'?x2:x2t))/2}" y="${y-8}" text-anchor="middle">${esc(m.l)}</text></g>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+  const m=msgs[i-1];st.innerHTML=m?`<p>${m.s?esc(m.s):''}</p>${m.p?`<div class="pk">${esc(m.p)}</div>`:''}`:`<p>${esc(cfg.intro||'Drücke "Weiter", um den Ablauf Schritt für Schritt zu sehen.')}</p>`;
+  pos.textContent=`Schritt ${i} von ${msgs.length}`;
+ }
+ host.querySelector('.simctl').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  if(a==='next'){stop();if(i<msgs.length)i++;draw()}else if(a==='prev'){stop();if(i>0)i--;draw()}else if(a==='reset'){stop();i=0;draw()}
+  else if(a==='play'){if(tm){stop();return}if(i>=msgs.length)i=0;e.target.textContent='Pause';tm=setInterval(()=>{if(i<msgs.length){i++;draw()}else stop()},RM?300:1300)}};
+ host.querySelectorAll('select').forEach(sel=>sel.onchange=()=>{o[sel.dataset.o]=sel.value;rebuild()});
+ rebuild();
+}
+const M=(f,t,l,k,s,p)=>({f,t,l,k:k||'ok',s,p});
+const NT=(f,l,s,p)=>({f,l,k:'note',s,p});
+const SIMS={
+ a17397:{title:'Ablauf: Paket mit oder ohne Source-Route-Option',actors:['Absender','Firewall LAN','Basis-Consumer','SZZP'],opts:[{id:'op',l:'IP-Options',c:[['none','keine Options'],['lsrr','LSRR (Typ 131)'],['ssrr','SSRR (Typ 137)']]}],
+  build:o=>o.op==='none'?[M(0,1,'IPv4, IHL=5, TCP 443','ok','Ein normales Paket ohne Options. Der Header ist 20 Byte lang, IHL steht deshalb auf 5.','Version=4  IHL=5  Protocol=6  Options: –'),M(1,2,'Regel passt: weiter','ok','Die Firewall findet keine Options und eine passende Freigabe.'),NT(2,'Routing-Tabelle: Ziel → SZZP','Der Basis-Consumer bestimmt den nächsten Hop selbst, aus seiner statischen Tabelle.'),M(2,3,'weitergeleitet','ok','Das Paket geht den Weg, den der Betreiber festgelegt hat.')]
+  :[M(0,1,`IPv4, IHL=8, Option ${o.op.toUpperCase()}`,'ok','Der Absender hängt eine Source-Route-Option an und nennt Stationen, über die das Paket laufen soll. Dadurch wächst der Header auf 32 Byte (IHL=8).',`Version=4  IHL=8  Options: ${o.op==='lsrr'?'131 LSRR':'137 SSRR'} [Route: 10.51.0.4, Ziel]`),NT(1,`IHL > 5 → Option ${o.op==='lsrr'?'131':'137'} erkannt`,'Die Firewall liest IHL und den Optionstyp. Typ 131 (LSRR) und 137 (SSRR) sind Source-Route-Optionen.'),M(1,2,'verworfen','drop','A_17397-01: Solche Pakete werden weder weitergeleitet noch erzeugt. Der Absender bekommt keine Antwort.'),NT(1,'Log: DROP ipopt='+o.op.toUpperCase(),'Das Verwerfen wird protokolliert (A_17424-01).')]},
+ a17405:{title:'Ablauf: IPv4 oder IPv6 an der Schnittstelle',actors:['Host im Kundennetz','Firewall LAN','Basis-Consumer'],opts:[{id:'v',l:'Paket',c:[['4','IPv4-Paket'],['6','IPv6-Paket'],['ra','IPv6 Router Advertisement']]}],
+  build:o=>o.v==='4'?[M(0,1,'EtherType 0x0800 (IPv4)','ok','Der Ethernet-Frame kündigt IPv4 an.','Version=4  Src=10.20.0.23  Dst=10.30.0.1'),M(1,2,'erlaubt, verarbeitet','ok','IPv4 ist auf allen Schnittstellen unterstützt.')]
+  :o.v==='6'?[M(0,1,'EtherType 0x86DD (IPv6)','ok','Ein IPv6-Paket kommt an, z. B. weil ein Client IPv6 bevorzugt.','Version=6  Src=fd00::23  Dst=fd00::1'),M(1,2,'verworfen','drop','A_17405-01: Sämtliche empfangenen IPv6-Pakete werden verworfen.'),NT(2,'IPv6 bleibt ungenutzt','Die Hardware wäre Dual-Stack-fähig, aber der Betrieb nutzt nur IPv4.')]
+  :[M(0,1,'ICMPv6 Typ 134 (RA)','ok','Ein Router im Kundennetz bietet per Router Advertisement ein IPv6-Präfix an.','ICMPv6 Type=134  Prefix fd00::/64  SLAAC'),M(1,2,'verworfen','drop','Würde das RA ankommen, könnte der Basis-Consumer sich selbst eine IPv6-Adresse geben (SLAAC). Weil IPv6 verworfen wird, entsteht keine.'),NT(2,'keine IPv6-Adresse','Kein unbemerkter zweiter Kanal neben IPv4.')]},
+ a17406:{title:'Ablauf: statisches gegen dynamisches Routing',actors:['Client','Basis-Consumer','Fremdrouter','SZZP'],opts:[{id:'m',l:'Routing-Betrieb',c:[['static','statisch (so verlangt)'],['dyn','dynamisch (verboten, zum Vergleich)']]}],
+  build:o=>o.m==='static'?[M(2,1,'OSPF-Update: 10.40.0.0/16 via mich','drop','Ein Fremdrouter bietet eine "bessere" Route an. Der Basis-Consumer spricht kein OSPF und verwirft das Paket.','IP Protocol=89 (OSPF)  Dst=224.0.0.5'),NT(1,'Tabelle unverändert: 10.40.0.0/16 → SZZP','Die statische Routing-Tabelle bleibt, wie der Administrator sie eingetragen hat.'),M(0,1,'Paket an 10.40.1.5','ok','Ein Client schickt Verkehr in Richtung TI.'),M(1,3,'statische Route → SZZP','ok','Der Verkehr geht wie geplant zum SZZP.')]
+  :[M(2,1,'OSPF-Update: 10.40.0.0/16 via mich','warn','Zum Vergleich: Würde der Basis-Consumer OSPF sprechen, nähme er das Angebot an.'),NT(1,'Route gelernt: 10.40.0.0/16 → Fremdrouter','Die Tabelle ändert sich ohne Zutun des Administrators.'),M(0,1,'Paket an 10.40.1.5','ok','Ein Client schickt Verkehr in Richtung TI.'),M(1,2,'umgeleitet!','warn','Der Verkehr landet beim Fremdrouter. Der kann mitlesen, verändern oder verwerfen. Genau das verhindert A_17406-01.'),NT(2,'Route Injection','So sieht ein Route-Injection-Angriff aus.')]},
+ a17415:{title:'Ablauf: Wer darf nach NET_TI_ZENTRAL?',actors:['Client','Basis-Consumer','Firewall WAN','TI zentral','Offener FD'],opts:[{id:'s',l:'Verbindung',c:[['bc','Basis-Consumer fragt DNS an'],['cl','Client direkt → TI zentral'],['fd','Client → offener Fachdienst']]}],
+  build:o=>o.s==='bc'?[NT(1,'Dienst braucht DNS-Antwort','Der Basis-Consumer selbst muss einen Namen auflösen.'),M(1,2,'UDP 53, Src = Basis-Consumer','ok','Absender ist der Basis-Consumer selbst.','Src=10.30.9.66  Dst=10.40.1.5  UDP 53'),M(2,3,'erlaubt (A_17415-01)','ok','Pakete nach NET_TI_ZENTRAL dürfen vom Basis-Consumer ausgehen.'),M(3,1,'DNS-Antwort','back','Die Antwort kommt zurück.')]
+  :o.s==='cl'?[M(0,1,'UDP 53 an 10.40.1.5','ok','Ein Client versucht, einen zentralen Dienst direkt zu erreichen.','Src=10.20.0.23  Dst=10.40.1.5'),M(1,2,'weiterleiten?','ok','Der Basis-Consumer müsste das Paket weiterleiten.'),M(2,3,'verworfen','drop','A_17415-01: Ziel NET_TI_ZENTRAL, aber Herkunft NET_CONSUMER. Nur der Basis-Consumer darf Absender sein.'),NT(2,'Log: DROP no-forward-to-NET_TI_ZENTRAL','Protokolliert nach A_17424-01.')]
+  :[M(0,1,'TCP 443 an 10.41.2.9','ok','Ein Client will einen offenen Fachdienst erreichen.','Src=10.20.0.23:51544  Dst=10.41.2.9:443'),NT(1,'NAT: Src 10.20.0.23 → 10.30.9.70','A_17400-02: Die Quelladresse wird auf eine Adresse aus dem TI-Adresspool umgeschrieben.','Src=10.30.9.70:40001  Dst=10.41.2.9:443'),M(1,2,'weiter','ok','Die WAN-Firewall prüft Ziel und Port.'),M(2,4,'erlaubt (A_17411-01)','ok','Pakete zu NET_TI_Offene_FD werden weitergeleitet.'),M(4,0,'Antwort, NAT zurück','back','Die Antwort geht an 10.30.9.70:40001; der Basis-Consumer übersetzt zurück auf 10.20.0.23:51544.')]},
+ a17417:{title:'Ablauf: Default deny an der Firewall',actors:['Client','Firewall','Basis-Consumer'],opts:[{id:'p',l:'Paket',c:[['443','TCP 443'],['23','TCP 23 (Telnet)'],['i8','ICMP Typ 8 (ping)'],['i3','ICMP Typ 3'],['gre','GRE (Protokoll 47)']]}],
+  build:o=>o.p==='443'?[M(0,1,'TCP SYN :443','ok','Verbindungsaufbau zur Clientschnittstelle.','Protocol=6  dport=443'),NT(1,'Regel 1 passt: ACCEPT','Erste passende Regel entscheidet.'),M(1,2,'erlaubt','ok','Das Paket erreicht den Dienst.'),M(2,0,'SYN-ACK','back','Antwort des Dienstes; eine zustandsbehaftete Firewall lässt sie als Teil der Verbindung durch.')]
+  :o.p==='23'?[M(0,1,'TCP SYN :23','ok','Ein Client (oder Angreifer) probiert Telnet.','Protocol=6  dport=23'),NT(1,'keine Regel → Default deny','Für Port 23 gibt es keine Freigabe.'),M(1,2,'still verworfen','drop','Kein TCP-Reset, kein ICMP Destination Unreachable. So verlangt es A_17417-01.'),NT(0,'wartet … Timeout','Der Absender erfährt nicht, ob es den Dienst gibt. Ein Scanner sieht "filtered".')]
+  :o.p==='i8'?[M(0,1,'ICMP Typ 8','ok','Ein ping.','Protocol=1  Type=8'),NT(1,'ICMP 8/0 erlaubt','A_17417-01 erlaubt ICMP nur mit Typ 8 und 0.'),M(1,2,'erlaubt','ok','Der Echo Request erreicht den Basis-Consumer.'),M(2,0,'ICMP Typ 0','back','Echo Reply zurück.')]
+  :o.p==='i3'?[M(0,1,'ICMP Typ 3','ok','Eine Destination-Unreachable-Meldung kommt an.','Protocol=1  Type=3'),M(1,2,'verworfen','drop','Nur Typ 8 und 0 sind erlaubt. Typ 3 wird verworfen (Folge für PMTUD: siehe Modul ICMP).')]
+  :[M(0,1,'IP-Protokoll 47 (GRE)','ok','Jemand versucht einen GRE-Tunnel.','Protocol=47'),NT(1,'Protokoll nicht 1, 6 oder 17','Schon die Protokollnummer ist nicht erlaubt.'),M(1,2,'verworfen','drop','Tunnelprotokolle könnten Filter umgehen. A_17417-01 lässt nur ICMP, UDP und TCP zu.')]},
+ a17424:{title:'Ablauf: Was im Log landet',actors:['Quelle','Firewall','Log-Speicher','Auswertung'],opts:[{id:'e',l:'Ereignis',c:[['drop','Paket wird verworfen'],['cfg','Admin ändert eine Regel'],['bc','Broadcast kommt an']]}],
+  build:o=>o.e==='drop'?[M(0,1,'TCP 3389 vom fremden Gerät','ok','Ein unbekanntes Gerät probiert Remote Desktop.'),NT(1,'Default deny: DROP','Keine Regel passt.'),M(1,2,'DROP src dst proto dport rule','ok','Der Eintrag geht sofort in den Log-Speicher.','09:12:04 DROP src=10.20.0.66 dst=10.30.0.1 proto=TCP dport=3389 rule=default-deny'),M(2,3,'auswerten','ok','Häufen sich solche Einträge, ist das ein Hinweis auf einen Scan (Erkennung nach A_17417-01).')]
+  :o.e==='cfg'?[M(0,1,'Regel hinzufügen','ok','Ein Administrator ändert das Regelwerk.'),M(1,2,'CONFIG Zeit Aktion Details Auslöser','ok','A_17424-01 verlangt Zeitstempel, Aktion, Details und Auslöser.','09:15:40 CONFIG user=admin2 action=rule-add details="ACCEPT tcp 443 NET_CONSUMER→BC"'),M(2,3,'Änderung prüfbar','ok','So ist nachvollziehbar, wer die Firewall wann verändert hat.')]
+  :[M(0,1,'Broadcast an 255.255.255.255','ok','Ein DHCP-Discover oder ähnliches.'),NT(1,'verworfen, aber ohne Log','Layer-3-Broadcasts dürfen von der Protokollierung ausgenommen werden.'),NT(2,'kein Eintrag','Das hält das Log frei von Rauschen.')]},
+ arp:{title:'ARP: Wer hat diese Adresse?',actors:['Host A 10.20.0.23','Switch','Host B 10.20.0.40','Gateway 10.20.0.1'],opts:[{id:'z',l:'Ziel',c:[['in','10.20.0.40 (im eigenen Netz)'],['out','10.41.2.9 (anderes Netz)']]}],
+  build:o=>o.z==='in'?[NT(0,'Ziel im eigenen /24? Ja','Host A vergleicht den Netzanteil: 10.20.0.x liegt im eigenen Netz 10.20.0.0/24.'),M(0,1,'ARP: Wer hat 10.20.0.40?','ok','Host A kennt die MAC-Adresse von B nicht und fragt per Broadcast (Ziel-MAC ff:ff:ff:ff:ff:ff).','ARP Request  Ziel-MAC=ff:ff:ff:ff:ff:ff'),M(1,2,'Broadcast an alle Ports','ok','Der Switch verteilt den Broadcast an alle Anschlüsse.'),M(1,3,'Broadcast an alle Ports','ok','Auch das Gateway bekommt die Frage, ignoriert sie aber.'),M(2,0,'ARP: 10.20.0.40 ist 02:00:00:00:00:40','back','Nur B antwortet, gezielt an A.'),M(0,2,'Frame an 02:…:40, IP an 10.20.0.40','ok','A schickt das Paket direkt an B. Kein Router beteiligt.','ETH Dst=02:00:00:00:00:40 | IP Dst=10.20.0.40')]
+  :[NT(0,'Ziel im eigenen /24? Nein','10.41.2.9 liegt außerhalb von 10.20.0.0/24. Also muss das Paket über das Gateway.'),M(0,1,'ARP: Wer hat 10.20.0.1?','ok','A fragt nicht nach dem Ziel, sondern nach der MAC des Gateways.'),M(1,3,'Broadcast an alle Ports','ok','Der Switch verteilt die Frage.'),M(3,0,'ARP: 10.20.0.1 ist 02:00:00:00:00:01','back','Das Gateway antwortet.'),M(0,3,'Frame an Gateway-MAC, IP an 10.41.2.9','ok','Wichtig: Die MAC-Adresse ist die des Gateways, die IP-Adresse bleibt die des Ziels.','ETH Dst=02:00:00:00:00:01 | IP Dst=10.41.2.9'),NT(3,'Router: neuer Frame Richtung Ziel','Das Gateway liest die Ziel-IP, wählt die Route und packt das Paket in einen neuen Frame. In der TI-Anbindung ist das der Basis-Consumer.')]},
+ tcp:{title:'TCP-Verbindungsaufbau',actors:['Client','Firewall','Server :443'],opts:[{id:'p',l:'Zielport',c:[['open','offen: Dienst lauscht'],['closed','geschlossen: kein Dienst'],['filt','gefiltert: Firewall verwirft']]}],
+  build:o=>o.p==='open'?[M(0,1,'SYN seq=100','ok','Der Client schlägt eine Verbindung vor und nennt seine Startnummer.','TCP 10.20.0.23:51544 → 10.30.0.1:443  Flags=SYN'),M(1,2,'Regel erlaubt :443','ok','Die Firewall findet eine Freigabe für Port 443.'),M(2,0,'SYN-ACK seq=300 ack=101','back','Der Server stimmt zu, bestätigt 100+1 und nennt seine eigene Startnummer.'),M(0,2,'ACK ack=301','ok','Der Client bestätigt. Die Verbindung steht ("established").'),M(0,2,'Daten (z. B. TLS ClientHello)','ok','Jetzt fließen Nutzdaten.'),M(2,0,'ACK','back','Jedes Segment wird bestätigt. Fehlt eine Bestätigung, sendet TCP erneut.')]
+  :o.p==='closed'?[M(0,1,'SYN an :8080','ok','Der Client versucht einen Port, auf dem kein Programm lauscht.'),M(1,2,'Regel erlaubt (Beispiel)','ok','Angenommen, die Firewall ließe das Paket durch.'),M(2,0,'RST','back','Der Server antwortet mit Reset: hier ist niemand.'),NT(0,'Scanner: "closed"','Der Scanner weiß jetzt: Den Rechner gibt es, der Port ist zu.')]
+  :[M(0,1,'SYN an :23','ok','Ein Verbindungsversuch auf Telnet.'),NT(1,'keine Freigabe → still verwerfen','A_17417-01: kein RST, kein ICMP.'),M(1,2,'verworfen','drop','Das Paket erreicht den Server nie.'),NT(0,'wartet … Timeout → "filtered"','Der Client wiederholt das SYN einige Male und gibt auf. Er erfährt nichts über das System.')]},
+ zul:{title:'Wer macht was bis zur Zulassung?',actors:['Hersteller','Anbieter','Sicherheitsgutachter','gematik'],
+  build:()=>[M(0,3,'Produkt einreichen (gemProdT)','ok','Der Hersteller weist die Produkt-Anforderungen nach: Produkttest, Herstellererklärung, Produktgutachten.'),M(3,0,'Produktzulassung','back','Die gematik lässt das Produkt zu.'),M(1,2,'Auftrag Sicherheitsgutachten','ok','Der Anbieter beauftragt einen Gutachter für die Gutachten-Anforderungen aus gemAnbT.'),NT(2,'Prüfung: Dokumente, Prozesse, Technik','Der Gutachter prüft z. B. Regelwerk, Konfiguration, Logs und Nachweise.'),M(2,3,'Gutachten','ok','Das Gutachten geht an die gematik.'),M(3,1,'Bestätigung Sicherheitsgutachten','back','Die gematik bestätigt das Gutachten (vorgeschaltetes Verfahren).'),M(1,3,'Antrag Anbieterzulassung + Nachweise','ok','Mit Anbietererklärungen, Betriebshandbuch und weiteren Nachweisen.'),NT(3,'Entscheidung in ≤ 4 Wochen','gemZul_Anbieter Kap. 2.4.'),M(3,1,'Anbieterzulassung','back','Der Anbieter darf den Basis-Consumer betreiben.')]},
+ kap:{title:'Kapselung: vom Datum zum Frame und zurück',actors:['Anwendung','TCP','IP','Ethernet','Router'],
+  build:()=>[M(0,1,'Daten (z. B. HTTP)','ok','Die Anwendung übergibt Nutzdaten.','[Daten]'),M(1,2,'+ TCP-Header (Ports)','ok','TCP setzt Quell- und Zielport davor, hier 51544 → 443.','[TCP 51544→443 | Daten]'),M(2,3,'+ IP-Header (Adressen)','ok','IP setzt Quell- und Zieladresse, Protokoll=6, TTL=64.','[IP 10.20.0.23→10.41.2.9 | TCP | Daten]'),M(3,4,'+ Ethernet-Frame (MAC)','ok','Ethernet fügt MAC-Adressen und EtherType 0x0800 hinzu und sendet über das Kabel.','[ETH | IP | TCP | Daten]'),NT(4,'auspacken bis IP, TTL−1','Ein Router liest den IP-Header, verringert TTL, wählt die Route und baut einen neuen Frame.'),NT(4,'Firewall: zusätzlich TCP-Ports','Ein Paketfilter schaut auch in den TCP-Header, um Ports zu prüfen.')]},
+ nat:{title:'NAT Schritt für Schritt (A_17400-02)',actors:['Client 10.20.0.23','Basis-Consumer','Fachdienst 10.41.2.9'],
+  build:()=>[M(0,1,'Src 10.20.0.23:51544','ok','Der Client schickt ein Paket mit seiner privaten Adresse.','Src=10.20.0.23:51544  Dst=10.41.2.9:443'),NT(1,'NAT-Tabelle: neuer Eintrag','Der Basis-Consumer wählt eine äußere Adresse aus dem Adresspool und einen freien Port.','10.20.0.23:51544  ⇄  10.30.9.70:40001'),M(1,2,'Src 10.30.9.70:40001','ok','Der Fachdienst sieht nur die umgeschriebene Adresse.','Src=10.30.9.70:40001  Dst=10.41.2.9:443'),M(2,1,'Dst 10.30.9.70:40001','back','Die Antwort geht an die äußere Adresse.'),NT(1,'Tabelle: 40001 → 10.20.0.23:51544','Der Basis-Consumer schlägt die Zuordnung nach.'),M(1,0,'Dst 10.20.0.23:51544','back','Er schreibt das Ziel zurück um und stellt zu.')]},
+ pmtud:{title:'Path MTU Discovery (GS-A_4832)',actors:['Sender','Basis-Consumer','Router MTU 1400','Server'],opts:[{id:'m',l:'Variante',c:[['ok','ICMP 3/4 kommt durch'],['blk','ICMP 3/4 wird gefiltert'],['mss','MSS-Clamping']]}],
+  build:o=>o.m==='mss'?[M(0,1,'TCP SYN, MSS 1460','ok','Der Sender kündigt an, Segmente bis 1460 Byte zu schicken.'),NT(1,'MSS auf 1360 setzen','Der Basis-Consumer könnte die MSS im SYN verkleinern (MSS-Clamping). Verbreiteter Ansatz, keine Vorgabe der Spezifikation.'),M(1,3,'SYN, MSS 1360','ok','Beide Seiten schicken nun kleinere Segmente.'),M(0,2,'Pakete 1400 Byte','ok','Die Pakete passen durch die engste Stelle.'),M(2,3,'zugestellt','ok','Kein ICMP nötig.')]
+  :[M(0,1,'1500 Byte, DF gesetzt','ok','Der Sender schickt große Pakete mit "Don\'t Fragment".','Total Length=1500  Flags=DF'),M(1,2,'weiter','ok','Der Basis-Consumer leitet weiter.'),NT(2,'zu groß für MTU 1400','Der Router darf nicht fragmentieren (DF) und verwirft.'),...(o.m==='ok'?[M(2,1,'ICMP 3/4: MTU 1400','back','Er meldet "Fragmentation needed" mit der passenden MTU.'),M(1,0,'ICMP 3/4','back','Die Meldung erreicht den Sender.'),M(0,3,'1400 Byte','ok','Der Sender verkleinert die Pakete. Verbindung läuft.')]:[M(2,1,'ICMP 3/4: MTU 1400','drop','Der Basis-Consumer erlaubt nur ICMP 8/0 (A_17417-01) und verwirft die Meldung.'),NT(0,'sendet erneut 1500 … hängt','"PMTU Black Hole": Kleine Pakete gehen, große nicht. Prüffrage an Hersteller und Anbieter.')])]},
+ route:{title:'Route Injection: statisch gegen dynamisch',actors:['Client','Basis-Consumer','Fremdrouter','SZZP'],opts:[{id:'m',l:'Routing-Betrieb',c:[['static','statisch'],['dyn','dynamisch']]}],build:o=>SIMS.a17406.build(o)},
+ dns:{title:'Namensauflösung im Basis-Consumer',actors:['Interner Dienst','Caching-NS','DNS_SERVERS_TI','Bestandsnetz-DNS','DNS_SERVERS_CONSUMER'],opts:[{id:'n',l:'Name',c:[['ti','Name im TI-Namensraum'],['bn','Name in einem Bestandsnetz'],['lo','Name der lokalen Domain']]},{id:'c',l:'Anfrage',c:[['1','erste Anfrage'],['2','zweite Anfrage (Cache)']]}],
+  build:o=>{const t=o.n==='ti'?2:o.n==='bn'?3:4,nm=o.n==='ti'?'TI-Namensraum':o.n==='bn'?'Bestandsnetz':'lokale Domain';
+   const a=[M(0,1,'Wie lautet die Adresse?','ok','A_17500: Interne Dienste fragen immer den eigenen Caching-Nameserver (Stub-Resolver).')];
+   if(o.c==='2')return[...a,NT(1,'Cache-Treffer','Die Antwort liegt noch im Cache (TTL nicht abgelaufen).'),M(1,0,'Antwort aus dem Cache','back','Schnell und ohne Verkehr nach außen.')];
+   return[...a,NT(1,'kein Cache-Eintrag → '+nm,'A_17499: Je Namensraum gibt es ein eigenes Weiterleitungsziel.'),M(1,t,'Anfrage weiterleiten','ok','UDP oder TCP Port 53 vom Basis-Consumer aus.'),M(t,1,'Antwort','back','Die Antwort kommt zurück.'),NT(1,'im Cache speichern','Bis zum Ablauf der TTL beantwortet der Nameserver die Frage selbst.'),M(1,0,'Antwort','back','Der Dienst erhält die Adresse.')]}},
+ ntp:{title:'NTP: Uhrzeit abgleichen',actors:['Basis-Consumer','NTP-Server (zentrale TI)'],
+  build:()=>[NT(0,'t1 = 10,000 s','Der Client notiert seine Sendezeit.'),M(0,1,'NTP-Anfrage (t1)','ok','Anfrage über UDP Port 123.'),NT(1,'t2 = 10,120 s · t3 = 10,121 s','Der Server notiert Empfangs- und Sendezeit nach seiner Uhr.'),M(1,0,'Antwort (t1, t2, t3)','back','Alle drei Zeitstempel gehen zurück.'),NT(0,'t4 = 10,041 s','Der Client notiert den Empfang.'),NT(0,'Offset = 0,100 s · Delay = 0,040 s','Offset = ((t2 − t1) + (t3 − t4)) / 2 = (0,120 + 0,080) / 2 = 0,100 s. Delay = (t4 − t1) − (t3 − t2) = 0,040 s. Die Uhr des Clients geht 0,1 s nach und wird nachgestellt.','Beispielwerte')]},
+ tls:{title:'TLS-Handshake vereinfacht',actors:['Client (z. B. Clientmodul)','Server (z. B. Fachdienst)'],opts:[{id:'v',l:'Gegenstelle kann',c:[['13','TLS 1.3'],['12','TLS 1.2'],['11','nur TLS 1.1']]},{id:'z',l:'Server-Zertifikat',c:[['ok','gültig, Name passt'],['fq','Name passt nicht'],['rv','gesperrt']]}],
+  build:o=>{const a=[M(0,1,'ClientHello: TLS 1.2, 1.3','ok','Der Client nennt erlaubte Versionen und Verfahren.')];
+   if(o.v==='11')return[...a,M(1,0,'ServerHello: TLS 1.1','back','Die Gegenstelle kann nur TLS 1.1.'),NT(0,'Abbruch: TLS 1.1 nicht erlaubt','A_18464: keine TLS-1.1-Verbindungen.')];
+   a.push(M(1,0,`ServerHello: TLS 1.${o.v==='13'?3:2} + Zertifikat`,'back','Der Server wählt die Version und schickt sein Zertifikat.'));
+   a.push(NT(0,'Kette, Gültigkeit, Sperrstatus, Name prüfen','GS-A_4663 (Prüfparameter), GS-A_5077 (FQDN), Sperrstatus z. B. per OCSP.'));
+   if(o.z==='fq')return[...a,NT(0,'Abbruch: Name passt nicht','Das Zertifikat gehört zu einem anderen Namen. Möglicher Man-in-the-Middle.')];
+   if(o.z==='rv')return[...a,NT(0,'Abbruch: Zertifikat gesperrt','Der Sperrstatus zeigt "revoked".')];
+   return[...a,M(0,1,'Schlüsseltausch, Finished','ok','Beide leiten den Sitzungsschlüssel ab.'),M(1,0,'Finished','back','Der Kanal steht.'),M(0,1,'Application Data (z. B. SMTP)','ok','Ab jetzt fließen nur verschlüsselte Daten.')]}}
+};
+
+/* Firewall: Regelreihenfolge */
+const FR0=[{id:'r0',t:'ACCEPT tcp any → any',m:p=>p.pr==='tcp'},{id:'r1',t:'DROP   tcp Fremdes Gerät → any',m:p=>p.pr==='tcp'&&p.s==='at',d:1},{id:'r2',t:'ACCEPT tcp Client → BC dport 443',m:p=>p.pr==='tcp'&&p.s==='cl'&&p.port===443},{id:'r3',t:'ACCEPT icmp any → any type 8,0',m:p=>p.pr==='icmp'&&(p.port===8||p.port===0)}];
+const FP=[{l:'Client → BC tcp 443',s:'cl',pr:'tcp',port:443,want:'ACCEPT'},{l:'Fremdes Gerät → BC tcp 443',s:'at',pr:'tcp',port:443,want:'DROP'},{l:'Client → BC tcp 23',s:'cl',pr:'tcp',port:23,want:'DROP'},{l:'Client → BC icmp 8',s:'cl',pr:'icmp',port:8,want:'ACCEPT'},{l:'Client → BC udp 53',s:'cl',pr:'udp',port:53,want:'DROP'}];
+function fwSim(host){let rs=FR0.map(r=>({...r,on:true}));
+ function draw(){const ev=p=>{let n=0;for(const r of rs){if(!r.on)continue;n++;if(r.m(p))return[r.d?'DROP':'ACCEPT','Regel '+(rs.indexOf(r)+1)]}return['DROP','Default deny']};
+  const res=FP.map(p=>[p,...ev(p)]),bad=res.filter(r=>r[1]!==r[0].want).length;
+  host.innerHTML=`<div class="sim"><p class="simtitle">Regelreihenfolge ausprobieren</p><p class="src" style="margin-bottom:8px">Verschiebe Regeln oder schalte sie ab. Ziel: Jedes Testpaket bekommt das gewünschte Ergebnis. Beispiel-Regelwerk.</p>
+  <div class="frules">${rs.map((r,i)=>`<div class="${r.on?'':'off'}"><b>${i+1}</b><span>${esc(r.t)}</span><button type="button" data-u="${i}" aria-label="Regel nach oben">↑</button><button type="button" data-d="${i}" aria-label="Regel nach unten">↓</button><button type="button" data-t="${i}">${r.on?'aus':'an'}</button></div>`).join('')}<div><b>–</b><span>Default-Policy: DROP</span></div></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Testpaket</th><th>Ergebnis</th><th>durch</th><th>gewünscht</th></tr></thead><tbody>${res.map(([p,v,w])=>`<tr><td>${esc(p.l)}</td><td class="${v==='ACCEPT'?'ok':'no'}">${v}</td><td>${w}</td><td>${p.want}${v!==p.want?' <span class="no">✗</span>':' ✓'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="simstate"><p>${bad?`${bad} Paket${bad>1?'e':''} falsch behandelt. Tipp: Regel "ACCEPT tcp any → any" ist viel zu breit und überdeckt alles darunter.`:'Alle Pakete werden richtig behandelt. So sieht ein sauberes Default-deny-Regelwerk aus: spezifische Regeln, keine Sammelfreigaben.'}</p></div></div>`}
+ host.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.u!==undefined){const i=+d.u;if(i>0)[rs[i-1],rs[i]]=[rs[i],rs[i-1]]}else if(d.d!==undefined){const i=+d.d;if(i<rs.length-1)[rs[i+1],rs[i]]=[rs[i],rs[i+1]]}else if(d.t!==undefined)rs[+d.t].on=!rs[+d.t].on;draw()};
+ draw()}
+
+/* Paket-Prüfstand */
+function pruefView(){return `<h2>Paket-Prüfstand</h2>
+<p>Stell ein Paket zusammen und schick es durch die Prüfungen, die der Basis-Consumer laut den Netz-AFOs nacheinander anwendet. Jede Station zeigt, welche AFO greift.</p>
+<div class="sim"><div class="simbar">
+<label>IP-Version<select id="pV"><option value="4">IPv4</option><option value="6">IPv6</option></select></label>
+<label>IP-Options<select id="pO"><option value="">keine</option><option value="LSRR">LSRR (131)</option><option value="SSRR">SSRR (137)</option></select></label>
+<label>Quelle<select id="pS"><option value="cl">Client (NET_CONSUMER)</option><option value="at">Fremdes Gerät</option><option value="bc">Basis-Consumer selbst</option></select></label>
+<label>Ziel<select id="pD"><option value="bc">Basis-Consumer</option><option value="tz">TI zentral</option><option value="of" selected>Offene Fachdienste</option><option value="wb">WANDA Basic</option><option value="ws">WANDA Smart</option></select></label>
+<label>Protokoll<select id="pP"><option>TCP</option><option>UDP</option><option>ICMP</option><option value="GRE">GRE (47)</option><option value="OSPF">OSPF (89)</option></select></label>
+<label>Port / ICMP-Typ<input id="pN" value="443" inputmode="numeric" style="font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;width:120px"></label>
+<label>Broadcast<select id="pB"><option value="0">nein</option><option value="1">ja</option></select></label>
+</div><div class="simctl"><button type="button" class="pri" id="pGo">Paket senden</button><span id="pSum"></span></div>
+<div class="pipe" id="pipe"></div><div class="verd" id="pVer" aria-live="polite"></div></div>
+<p class="src">Reihenfolge und Regelwerk sind ein Lernmodell. Die Spezifikation legt die Anforderungen fest, nicht die interne Reihenfolge der Prüfungen.</p>`}
+function runPruef(){const v=$('pV').value,op=$('pO').value,s=$('pS').value,d=$('pD').value,p=$('pP').value,n=$('pN').value.trim(),bc=$('pB').value==='1';
+ const C=[];let fail=null;const chk=(id,t,ok,why)=>{C.push({id,t,ok,why});if(!ok&&!fail)fail=C.length-1};
+ chk('A_17405-01','IP-Version',v==='4',v==='4'?'IPv4':'IPv6 wird verworfen');
+ chk('A_17397-01','Source-Route-Option',!op,op?op+' gesetzt: verworfen':'keine');
+ chk('A_17406-01','Routing-Protokoll',p!=='OSPF',p==='OSPF'?'OSPF (89): dynamisches Routing verboten':'kein Routing-Protokoll');
+ chk('A_17417-01','Protokoll 1, 6 oder 17',['TCP','UDP','ICMP'].includes(p),['TCP','UDP','ICMP'].includes(p)?p:p+' nicht erlaubt');
+ chk('A_17415-01','Ziel NET_TI_ZENTRAL nur vom Basis-Consumer',!(d==='tz'&&s!=='bc'),d==='tz'?(s==='bc'?'Absender ist der Basis-Consumer':'Client darf nicht direkt'):'nicht betroffen');
+ const r=evalRule(s,d,p,n);const icmpOk=p!=='ICMP'||['8','0'].includes(n);
+ chk('A_17417-01','Regel passt (sonst Default deny)',!!r&&icmpOk,r?'Regel '+r.n+': '+r.w:p==='ICMP'&&!icmpOk?'ICMP-Typ '+n+' nicht erlaubt':'keine Regel: still verwerfen');
+ const pipe=$('pipe');pipe.innerHTML=C.map((c,i)=>`<div data-i="${i}"><i>${i+1}</i><span>${esc(c.t)}<br><span class="src">${esc(c.why)}</span></span><b>${c.id}</b></div>`).join('')+`<div data-i="${C.length}"><i>✎</i><span>Protokollierung<br><span class="src" id="pLog"></span></span><b>A_17424-01</b></div>`;
+ const end=fail===null?C.length:fail,rows=[...pipe.children];$('pVer').textContent='';
+ const fin=()=>{if(!pipe.isConnected)return;const lg=$('pLog');if(fail!==null){lg.textContent=bc?'Broadcast: darf ohne Log verworfen werden':'DROP wird protokolliert';rows[C.length].className='on '+(bc?'pass':'fail');$('pVer').innerHTML=`<span class="no">Verworfen</span> an Station ${fail+1} (${C[fail].id}), ohne Antwort an den Absender.`}
+  else{lg.textContent='erlaubter Verkehr: kein Drop-Eintrag';rows[C.length].className='on pass';$('pVer').innerHTML=`<span class="ok">Zugestellt</span>${d==='bc'?' an den Basis-Consumer.':s==='bc'?' vom Basis-Consumer an '+NM2[d]+'.':' an '+NM2[d]+', Quelle per NAT umgeschrieben (A_17400-02'+(d==='of'||d==='ws'?', A_17411-01':d==='wb'?', A_21998-01':'')+').'}`}};
+ let k=0;const stepf=()=>{if(!pipe.isConnected)return;if(k<=end&&k<C.length){rows[k].className='on '+(C[k].ok?'pass':'fail');k++;setTimeout(stepf,RM?0:330)}else fin()};stepf()}
+const NM2={bc:'den Basis-Consumer',tz:'TI zentral',of:'Offene Fachdienste',wb:'WANDA Basic',ws:'WANDA Smart'};
+
+/* Karte und Matrix */
+const af=id=>{const r=K.find(x=>x.id===id);if(!r)return '';const c=r.w.includes('A-SG')?'s':r.w.includes('A-AE')?'e':'';return `<a class="af ${c}" href="#${r.ln&&R[r.ln]?r.ln:'katalog'}" title="${esc(r.t)}">${r.id}</a>`};
+function mapHTML(){const mod=(t,ids)=>`<div class="mod"><b>${t}</b>${ids.map(af).join('')}</div>`;
+ return `<div class="map">
+<div class="zone l"><h3>Kundennetz</h3><p class="it">NET_CONSUMER: Clients der Einsatzumgebung, z. B. Fachanwendungen der Kasse</p><p class="it">Nutzen die Clientschnittstelle, DNS und KIM über den Basis-Consumer</p></div>
+<div class="zone c"><h3>Basis-Consumer im Rechenzentrum</h3>
+<div class="fw">Firewall LAN ${['A_17417-01','A_17397-01','A_17405-01','A_17424-01','GS-A_4053','GS-A_4054','GS-A_4884'].map(af).join('')}</div>
+<div class="mods">${mod('Router und Routing',['A_17396','A_17406-01','A_17430','A_17474-01','A_17425','A_17426','GS-A_4831','GS-A_4009'])}${mod('Segmente und NAT',['A_17415-01','A_17400-02','A_17411-01','A_21998-01','GS-A_4759-02','GS-A_4805'])}${mod('DNS und Konfiguration',['A_17498','A_17499','A_17500','A_17509','A_17512-01','A_17513-01','A_17576','A_17574'])}${mod('Zeit',['A_17298','A_17485','GS-A_3934','GS-A_3937'])}${mod('TLS und HSM',['A_24025','A_24026','A_18467','GS-A_4385','A_18464','GS-A_5077'])}${mod('IPv6-Vorbereitung',['GS-A_4010','GS-A_4011','GS-A_4012'])}</div>
+<div class="fw">Firewall WAN ${['A_17417-01','A_17415-01','A_17424-01','GS-A_4832'].map(af).join('')}</div></div>
+<div class="zone r"><h3>TI-Seite über SZZP</h3><p class="it">NET_TI_ZENTRAL: zentrale Dienste</p><p class="it">NET_TI_OFFENE_FD und GESICHERTE_FD: Fachdienste</p><p class="it">NET_WANDA_Basic, NET_WANDA_Smart</p></div></div>
+<div class="legend"><span><i style="background:var(--mag)"></i>im Anbieter-Sicherheitsgutachten</span><span><i style="background:#34c759"></i>Anbietererklärung</span><span><i style="background:#8e8e93"></i>nur Hersteller (Produkttypsteckbrief)</span></div>`}
+function matrixHTML(){const ths=[...new Set(K.map(r=>r.th))],ws=Object.keys(WH);
+ return `<div class="scroll"><table class="mtx"><thead><tr><th>Thema</th>${ws.map(w=>`<th>${WH[w][0]}:<br>${WH[w][1]}</th>`).join('')}</tr></thead><tbody>${ths.map(t=>`<tr><th>${esc(t)}</th>${ws.map(w=>{const ids=K.filter(r=>r.th===t&&r.w.includes(w));return ids.length?`<td><b>${ids.length}</b>${ids.map(r=>af(r.id)).join('')}</td>`:'<td class="z">–</td>'}).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+/* ================= Navigation ================= */
+const R={start:{t:'Lernpfad'},karte:{t:'Übersichtskarte'},pruef:{t:'Paket-Prüfstand'},katalog:{t:'Alle Netz-AFOs'}};
+A.forEach(a=>R[a.k]={t:a.short,a});G.forEach(g=>R[g.k]={t:g.t,g});
+function drawSide(){
+ $('side').innerHTML=`<a href="#start" data-k="start" class="home"><span>Lernpfad und Fortschritt</span></a>`+LEVELS.map(l=>`<h4><span class="ln${!l.ref&&lvPct(l)===1?' full':''}">${l.n}</span>${esc(l.t)}</h4>${l.m.map(k=>`<a href="#${k}" data-k="${k}" class="${isDone(k)?'done':''}">${LEARN.includes(k)?`<i class="ck" aria-hidden="true">${isDone(k)?'✓':''}</i>`:''}<span>${esc(k==='katalog'?`Alle Netz-AFOs (${K.length})`:R[k].t)}${R[k].a?`<br><small>${R[k].a.id}</small>`:''}</span></a>`).join('')}`).join('');
+ document.querySelectorAll('nav.side a').forEach(x=>x.setAttribute('aria-current',x.dataset.k===cur));
+ const d=LEARN.filter(isDone).length;$('prog').innerHTML=`<div class="bar" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="${LEARN.length}" aria-valuenow="${d}"><i style="width:${d/LEARN.length*100}%"></i></div><span>${d} von ${LEARN.length} Modulen verstanden</span>`}
+$('kpis').innerHTML=[[cnt('A-SG')-2,'im Anbieter-Gutachten (Netz)'],[cnt('A-AE'),'per Anbietererklärung'],[nH,'beim Hersteller (Produkttypsteckbrief)'],[K.length,'Netz-AFOs im Katalog']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const ORDER=['start',...LEVELS.flatMap(l=>l.m)];
+let cur='';
+
+function chipW(w){const x=WH[w];return `<span class="chip ${w[0]==='A'?'a':'h'}">${x[0]}: ${x[1]}</span>`}
+function relList(ids){return ids.map(id=>{const r=K.find(x=>x.id===id);if(!r)return'';return `<li><code>${r.id}</code> ${esc(r.t)}${r.k?' – '+esc(r.k):''} <span class="src">(${r.w.map(w=>WH[w][1]).join(', ')})</span></li>`}).join('')}
+
+function startView(){
+ const nxt=LEARN.find(k=>!isDone(k))||'karte',d=LEARN.filter(isDone).length;
+ return `<h2>Dein Lernpfad in sieben Stufen</h2>
+<div class="hero"><div><p>Die Stufen bauen aufeinander auf. Stufe 1 setzt kein Vorwissen voraus. Stufe 5 stellt den Basis-Consumer und seine Zulassung vor, Stufe 6 erklärt die sechs Netz-AFOs im Anbieter-Sicherheitsgutachten. Jedes Modul nennt Lernziele, Voraussetzungen und endet mit einem kurzen Selbsttest. Markiere Module als verstanden, dein Fortschritt bleibt in diesem Browser gespeichert.</p></div>
+<a class="btn" href="#${nxt}">${d?'Weiter mit':'Starten mit'}: ${esc(R[nxt].t)} →</a></div>
+<div class="stairs">${LEVELS.map(l=>{const p=lvPct(l),full=!l.ref&&p===1,mins=l.m.reduce((a,k)=>a+((META[k]||{}).min||0),0);return `<section class="lvcard${full?' full':''}"><div class="num">${l.n}</div><div><h3>${esc(l.t)}</h3><p>${esc(l.d)}${mins?` · etwa ${mins} Minuten`:''}</p>${!l.ref?`<div class="mbar" aria-hidden="true"><i style="width:${p*100}%"></i></div>`:''}<div class="mods">${l.m.map(k=>`<a href="#${k}" class="${isDone(k)?'done':''}">${esc(R[k].t)}</a>`).join('')}</div></div></section>`}).join('')}</div>
+<h3>Wie Spezifikation, Steckbrief und Prüfung zusammenhängen</h3>
+<ol class="steps">
+<li><b>Spezifikation</b> (z. B. gemSpec_Basis_Consumer, gemSpec_Net): beschreibt alle Anforderungen mit ID und Text.</li>
+<li><b>Steckbrief</b>: wählt aus, welche Anforderungen für den Anbieter (gemAnbT) bzw. den Hersteller (gemProdT) gelten.</li>
+<li><b>Prüfverfahren</b>: legt je Anforderung fest, wie sie nachgewiesen wird, etwa Sicherheitsgutachten, Erklärung oder Test.</li>
+<li><b>gematik</b>: bestätigt das Gutachten und erteilt die Zulassung.</li></ol>
+<p>Schon fit? Spring direkt zur <a href="#karte">Übersichtskarte</a>, zum <a href="#pruef">Paket-Prüfstand</a> oder in den <a href="#katalog">Katalog</a>.</p>`}
+
+function karteView(){
+ return `<h2>Es sind mehr als sechs, aber nicht alle betreffen das Gutachten</h2>
+<p>Im <b>Anbietertypsteckbrief</b> (143 Festlegungen) stehen 6 Netzwerk-AFOs im Sicherheitsgutachten und 3 weitere in der Anbietererklärung. Die übrigen Anbieter-Festlegungen betreffen Betrieb, ITSM, Change Management und Datenschutz. Viel mehr Netz-AFOs stehen im <b>Produkttypsteckbrief</b>: Die prüft der Hersteller per Produktgutachten, Herstellererklärung oder Produkttest, nicht das Anbieter-Gutachten.</p>
+<h3>Übersichtskarte: wo im Basis-Consumer welche AFO wirkt</h3>
+<p>Tippe auf eine ID, um zur Lernseite oder zum Katalog zu springen.</p>
+${mapHTML()}
+<h3>Matrix: Thema × Prüfverfahren</h3>
+<p>Jede Zelle zählt die Netz-AFOs eines Themas in einem Prüfverfahren. Eine AFO kann in mehreren Verfahren stehen. A_24025 und A_24026 sind Grenzfälle (HSM-Kommunikation, KIM-TLS-Schlüssel) und mitgezählt.</p>
+${matrixHTML()}`}
+
+function modHead(k){const x=LV[k];if(!x||x.l.ref)return'';const m=META[k]||{};
+ return `<div class="lvhead"><a class="lvb" href="#start">Stufe ${x.l.n} · ${esc(x.l.t)}</a><span>Modul ${x.i+1} von ${x.l.m.length}</span>${m.min?`<span>etwa ${m.min} Min.</span>`:''}${isDone(k)?'<span class="dn">✓ verstanden</span>':''}</div>`}
+function modGoals(k){const m=META[k];if(!m||!m.goals)return'';
+ return `<div class="goals"><h3>Nach diesem Modul kannst du …</h3><ul>${m.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${m.pre&&m.pre.length?`<p class="pre">Baut auf: ${m.pre.map(p=>`<a href="#${p}">${isDone(p)?'✓ ':''}${esc(R[p].t)}</a>`).join(' · ')}</p>`:'<p class="pre">Keine Voraussetzungen.</p>'}</div>`}
+function quizHTML(arr,id){return `<div class="quiz" id="${id}">${arr.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(q.q)}</p>${q.a.map((t,ai)=>`<button type="button" data-a="${ai}">${esc(t)}</button>`).join('')}<div class="ex" hidden>${esc(q.e)}</div></div>`).join('')}</div>`}
+function bindQ(el,arr){el.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const qd=b.closest('.q'),q=arr[+qd.dataset.q],ok=+b.dataset.a===q.c;qd.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'r':'w';if(!ok)qd.querySelector(`button[data-a="${q.c}"]`).className='r';qd.querySelector('.ex').hidden=false}}
+function doneBar(k){return `<div class="donebar"><button type="button" class="btn${isDone(k)?' on':''}" id="doneBtn" aria-pressed="${isDone(k)}">${isDone(k)?'✓ Verstanden':'Als verstanden markieren'}</button><p>${isDone(k)?'Gespeichert. Du kannst die Markierung jederzeit zurücknehmen.':'Markiere das Modul, wenn du Lernziele und Selbsttest geschafft hast.'}</p></div>`}
+
+function afoView(a){
+ const s=SC[a.k];
+ return `<div class="eyebrow">${a.id}</div><h2>${esc(a.t)}</h2>
+<div class="chips">${a.w.map(chipW).join('')}</div>
+<div class="memo">${esc(a.memo)}</div>
+<h3>Was die Spezifikation verlangt</h3>
+${a.q.map(q=>`<blockquote><p>${esc(q)}</p></blockquote>`).join('')}${a.q.length?'<p class="src">Originalauszug, gemSpec_Basis_Consumer Kap. 5.1.1.1</p>':''}
+<p>${esc(a.sum)}</p>
+<h3>Ablauf Schritt für Schritt</h3><div data-sim="${a.k}"></div>
+<h3>Im 3D-Netz ausprobieren</h3><div id="labslot"></div>
+<h3>Das Grundwissen dazu</h3>${a.basics}
+<h3>Was im Basis-Consumer passiert</h3><ol class="steps">${a.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+<h3>Warum das wichtig ist</h3><p>${esc(a.why)}</p>
+<h3>Was ein Gutachter sehen will</h3><ul>${a.proof.map(p=>`<li>${p}</li>`).join('')}</ul><p class="src">Fachliche Einschätzung, keine gematik-Vorgabe.</p>
+<h3>Verwandte Anforderungen</h3><ul>${relList(a.rel)}</ul>
+<h3>Quiz</h3><div class="quiz" id="quiz">${a.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${esc(q.q)}</p>${q.a.map((t,ai)=>`<button type="button" data-a="${ai}">${esc(t)}</button>`).join('')}<div class="ex" hidden>${esc(q.e)}</div></div>`).join('')}</div>`}
+
+let kf={r:'alle',th:'alle',q:''};
+function katalogView(){
+ const ths=['alle',...new Set(K.map(r=>r.th))];
+ return `<h2>Alle Netz-AFOs zum Basis-Consumer</h2>
+<p>${K.length} Anforderungen aus Anbieter- und Produkttypsteckbrief mit Netzbezug. Rot hinterlegt sind die sechs im Anbieter-Sicherheitsgutachten.</p>
+<div class="filters" id="fR">${['alle','Anbieter','Hersteller'].map(x=>`<button type="button" data-r="${x}" aria-pressed="${kf.r===x}">${x==='alle'?'Alle Rollen':x}</button>`).join('')}</div>
+<div class="filters" id="fT">${ths.map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${kf.th===x}">${x==='alle'?'Alle Themen':esc(x)}</button>`).join('')}<input id="fQ" placeholder="Suche nach ID oder Begriff" value="${esc(kf.q)}" aria-label="Suche"></div>
+<table class="stack" id="kt"><thead><tr><th>ID</th><th>Titel</th><th>Thema</th><th>Geprüft über</th><th>Quelle</th></tr></thead><tbody></tbody></table>
+<p class="src" id="kc"></p>`}
+function drawKat(){
+ const q=kf.q.toLowerCase();
+ const rows=K.filter(r=>(kf.r==='alle'||r.w.some(w=>WH[w][0]===kf.r))&&(kf.th==='alle'||r.th===kf.th)&&(!q||(r.id+' '+r.t+' '+r.k).toLowerCase().includes(q)));
+ document.querySelector('#kt tbody').innerHTML=rows.map(r=>`<tr class="${r.w.includes('A-SG')&&r.ln.startsWith('a')?'core':''}"><td>${r.ln?`<a href="#${r.ln}">${r.id}</a>`:r.id}</td><td>${esc(r.t)}${r.k?`<div class="src">${esc(r.k)}</div>`:''}</td><td>${esc(r.th)}</td><td>${r.w.map(w=>WH[w][0][0]+': '+WH[w][1]).join('<br>')}</td><td>${SRC(r.id)}</td></tr>`).join('');
+ $('kc').textContent=rows.length+' von '+K.length+' angezeigt. Kurzbeschreibungen nur, wo der Inhalt geprüft wurde; sonst nur der Titel.';
+}
+
+/* ================= Render ================= */
+const main=$('main'),lab=$('lab'),park=$('park');
+function show(k){
+ if(!R[k])k='start';cur=k;
+ park.appendChild(lab);labOn=false;
+ drawSide();
+ const r=R[k];
+ main.innerHTML=modHead(k)+(k==='start'?startView():k==='karte'?karteView():k==='katalog'?katalogView():k==='pruef'?pruefView():r.a?afoView(r.a):r.g.h());
+ const h2=main.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',modGoals(k));
+ const mq=(META[k]||{}).quiz;if(r.g&&mq)main.insertAdjacentHTML('beforeend',`<h3>Selbsttest</h3>`+quizHTML(mq,'mquiz'));
+ if(LEARN.includes(k))main.insertAdjacentHTML('beforeend',doneBar(k));
+ main.querySelectorAll('[data-sim]').forEach(el=>{const n=el.dataset.sim;if(n==='fw')fwSim(el);else if(SIMS[n])seqSim(el,SIMS[n])});
+ if(k==='pruef'){$('pGo').onclick=runPruef;runPruef()}
+ const i=ORDER.indexOf(k),p=ORDER[i-1],n=ORDER[i+1];
+ const lb=x=>LV[x]?`<small>Stufe ${LV[x].l.n} · ${esc(LV[x].l.t)}</small>`:'';main.insertAdjacentHTML('beforeend',`<div class="pager">${p?`<a href="#${p}">${lb(p)}<span>← ${esc(R[p].t)}</span></a>`:'<span></span>'}${n?`<a href="#${n}" style="align-items:flex-end!important">${lb(n)}<span>${esc(R[n].t)} →</span></a>`:''}</div>`);
+ if(mq)bindQ($('mquiz'),mq);
+ if($('doneBtn'))$('doneBtn').onclick=()=>{isDone(k)?DONE.delete(k):DONE.add(k);saveDone();const y=scrollY;show(k);scrollTo(0,y)};
+ if(r.a){$('labslot').appendChild(lab);labOn=true;setScenario(r.a);bindQuiz(r.a);requestAnimationFrame(()=>{if(three&&ren)size()})}
+ if(r.g&&r.g.init)r.g.init();
+ if(k==='katalog'){drawKat();
+  $('fR').onclick=e=>{const b=e.target.closest('button');if(!b)return;kf.r=b.dataset.r;$('fR').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawKat()};
+  $('fT').onclick=e=>{const b=e.target.closest('button');if(!b)return;kf.th=b.dataset.t;$('fT').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawKat()};
+  $('fQ').oninput=e=>{kf.q=e.target.value;drawKat()}}
+ try{localStorage.setItem('bc-view',k)}catch(_){}
+}
+function bindQuiz(a){bindQ($('quiz'),a.quiz)}
+
+/* Grundlagen-Werkzeuge */
+const HF=[['Version',4,'Gibt die IP-Version an: 4 oder 6.','A_17405-01: Pakete mit Version 6 werden verworfen.',1],['IHL',4,'Internet Header Length in 32-Bit-Worten. 5 = 20 Byte ohne Options, bis 15 = 60 Byte.','IHL > 5 verrät, dass Options wie LSRR gesetzt sind (A_17397-01).',1],['DSCP/ECN',8,'Dienstklasse und Staumeldung (früher Type of Service).','',0],['Total Length',16,'Länge des ganzen Pakets in Byte, maximal 65.535.','Zusammen mit der MTU wichtig für PMTUD (GS-A_4832).',0],['Identification',16,'Kennung, um Fragmente eines Pakets zusammenzusetzen.','',0],['Flags',3,'Unter anderem "Don\'t Fragment" (DF) und "More Fragments".','DF ist die Grundlage von Path MTU Discovery.',0],['Fragment Offset',13,'Position eines Fragments im ursprünglichen Paket.','',0],['TTL',8,'Time to Live: jeder Router zieht 1 ab, bei 0 wird verworfen.','Ein Router nach RFC 1812 (A_17396) muss TTL korrekt behandeln.',0],['Protocol',8,'Welches Protokoll folgt: 1 ICMP, 6 TCP, 17 UDP, 89 OSPF …','A_17417-01 erlaubt nur 1, 6 und 17; OSPF (89) fällt schon hier heraus (A_17406-01).',1],['Header Checksum',16,'Prüfsumme über den Header; jeder Router berechnet sie neu.','',0],['Source Address',32,'Absenderadresse.','A_17415-01 prüft, ob der Absender nach NET_TI_ZENTRAL der Basis-Consumer selbst ist; NAT schreibt sie um (A_17400-02).',1],['Destination Address',32,'Zieladresse. Danach entscheidet das Routing.','Ziel-Segment entscheidet über Weiterleitung (A_17411-01, A_21998-01) oder Verwerfen (A_17415-01).',1],['Options (optional)',32,'Bis 40 Byte Zusatzfunktionen, z. B. Record Route, LSRR (131), SSRR (137).','Source-Route-Optionen sind verboten (A_17397-01).',1]];
+function initHeader(){const h=$('hdr');h.innerHTML=HF.map((f,i)=>`<button type="button" data-i="${i}" class="${f[4]?'hot':''}" style="grid-column:span ${f[1]}" aria-pressed="false">${esc(f[0])}<br><small>${f[1]} Bit</small></button>`).join('');
+ h.onclick=e=>{const b=e.target.closest('button');if(!b)return;h.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=HF[+b.dataset.i];$('fi').innerHTML=`<h4>${esc(f[0])} · ${f[1]} Bit</h4><p>${esc(f[2])}</p>${f[3]?`<p><b>Bezug:</b> ${esc(f[3])}</p>`:''}`};}
+const ip2n=s=>{const p=s.trim().split('.');if(p.length!==4||p.some(x=>!/^\d{1,3}$/.test(x)||+x>255))return null;return p.reduce((a,x)=>a*256+ +x,0)};
+const n2ip=n=>[24,16,8,0].map(s=>Math.floor(n/2**s)%256).join('.');
+function initSubnet(){const go=()=>{const [ip,pf]=$('snIn').value.split('/');const n=ip2n(ip||''),p=+pf;const o=$('snOut');if(n===null||!(p>=0&&p<=32)||pf===undefined){o.textContent='Bitte im Format 10.30.9.64/26 eingeben.';return}
+ const size=2**(32-p),net=Math.floor(n/size)*size,bc=net+size-1;
+ o.textContent=`Netz:        ${n2ip(net)}/${p}\nMaske:       ${n2ip(2**32-size)}\nBroadcast:   ${n2ip(bc)}\nHosts:       ${p>=31?size:size-2}${p<31?`  (${n2ip(net+1)} bis ${n2ip(bc-1)})`:''}\nPrivat (RFC 1918): ${[[10,8],[172*2**24+16*2**16,12],[192*2**24+168*2**16,16]].some(([b,l])=>{const v=b<256?b*2**24:b;return Math.floor(n/2**(32-l))===Math.floor(v/2**(32-l))})?'ja':'nein'}`};
+ $('snGo').onclick=go;$('snIn').onkeydown=e=>{if(e.key==='Enter')go()};go()}
+const RT=[['10.40.0.0',16,'SZZP'],['10.40.1.0',24,'SZZP-2'],['10.41.0.0',16,'SZZP'],['10.50.0.0',16,'SZZP'],['10.20.0.0',16,'LAN-GW']];
+function initLPM(){const go=()=>{const n=ip2n($('lpIn').value),o=$('lpOut');if(n===null){o.textContent='Bitte eine IPv4-Adresse eingeben.';return}
+ const m=RT.filter(([a,p])=>Math.floor(n/2**(32-p))===Math.floor(ip2n(a)/2**(32-p))).sort((x,y)=>y[1]-x[1]);
+ o.textContent=m.length?`Passende Routen: ${m.map(r=>r[0]+'/'+r[1]).join(', ')}\nGewinner (längstes Präfix): ${m[0][0]}/${m[0][1]} → ${m[0][2]}`:'Keine Route passt und es gibt keine Default-Route: Das Paket wird verworfen.'};
+ $('lpGo').onclick=go;$('lpIn').onkeydown=e=>{if(e.key==='Enter')go()};go()}
+function initPPM(){const go=()=>{const p=+$('ppm').value,d=+$('days').value;const s=p*1e-6*d*86400;$('ppmOut').textContent=`${p} ppm über ${d} Tage = ${s.toLocaleString('de-DE',{maximumFractionDigits:2})} Sekunden Abweichung`};$('ppmGo').onclick=go;go()}
+
+/* ================= 3D-Labor ================= */
+const stage=$('stage'),cv=$('cv'),labels=$('labels');
+let three=typeof THREE!=='undefined',labOn=false;
+const N={cl:[-8,0,0,'Clients','NET_CONSUMER'],at:[-8,0,5,'Fremdes Gerät','im Kundennetz'],fwL:[-4.2,0,0],bc:[-2,0,0,'Basis-Consumer','Rechenzentrum'],fwR:[0.2,0,0],sz:[3.6,0,0,'SZZP','Zugangspunkt'],tz:[9,0,-4.8,'TI zentral','NET_TI_ZENTRAL'],of:[9,0,-1.6,'Offene Fachdienste','NET_TI_OFFENE_FD'],wb:[9,0,1.6,'WANDA Basic','NET_WANDA_Basic'],ws:[9,0,4.8,'WANDA Smart','NET_WANDA_Smart'],lg:[-2,0,-5.5,'Log-Speicher','Protokolle']};
+let scene,cam,ren,walls=[],pk=[],nodeLbl=[],theta=-0.55,phi=0.95,rad=21,zoomed=false;
+function V(k,y){const n=N[k];return new THREE.Vector3(n[0],y??0.9,n[2])}
+function box(w,h,d,col,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:col,roughness:.55,metalness:.15}));m.position.set(x,y,z);scene.add(m);return m}
+function initScene(){
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1c1c1e,26,48);
+ cam=new THREE.PerspectiveCamera(45,1,.1,200);
+ ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene.add(new THREE.HemisphereLight(0xd1d1d6,0x2c2c2e,.85));
+ const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(-6,14,8);scene.add(dl);
+ const g=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.MeshStandardMaterial({color:0x2c2c2e,roughness:1}));g.rotation.x=-Math.PI/2;scene.add(g);
+ const grid=new THREE.GridHelper(40,40,0x48484a,0x3a3a3c);grid.position.y=.01;scene.add(grid);
+ const zone=(x,z,w,d,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.22}));m.rotation.x=-Math.PI/2;m.position.set(x,.02,z);scene.add(m)};
+ zone(-8,2.5,3.6,10,0x34c759);zone(-2,-1.5,4.2,12,0xffffff);zone(9,0,3.6,13,0xff3b30);
+ box(1.8,.9,1.2,0xe5e5ea,-8,.45,0);box(1.2,.7,.9,0xe5e5ea,-8.9,.35,-1.4);box(1.2,.7,.9,0xe5e5ea,-7.1,.35,1.4);
+ box(1.4,.8,1.4,0xffb3ad,-8,.4,5);
+ box(2.2,2,1.8,0xffffff,-2,1,0);for(let i=0;i<4;i++)box(2.25,.06,1.85,0x2c2c2e,-2,.45+i*.4,0);
+ box(1.6,1.4,1.6,0xaeaeb2,3.6,.7,0);
+ [['tz',0xffd6d3],['of',0xffd6d3],['wb',0xd4f5dc],['ws',0xd4f5dc]].forEach(([k,c])=>box(1.8,1.1,1.6,c,N[k][0],.55,N[k][2]));
+ box(1.4,.6,1.4,0xffd38a,-2,.3,-5.5);box(1.4,.6,1.4,0xffd38a,-2,.9,-5.5);
+ ['fwL','fwR'].forEach(k=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.22,2.6,4.2),new THREE.MeshStandardMaterial({color:0xff3b30,transparent:true,opacity:.42,emissive:0x5c1410}));m.position.set(N[k][0],1.3,N[k][2]);scene.add(m);walls.push({k,m,f:0})});
+ const ln=(a,b,c)=>{const gg=new THREE.BufferGeometry().setFromPoints([V(a,.08),V(b,.08)]);scene.add(new THREE.Line(gg,new THREE.LineBasicMaterial({color:c||0x8e8e93})))};
+ ln('cl','fwL');ln('at','fwL');ln('fwL','bc');ln('bc','fwR');ln('fwR','sz');['tz','of','wb','ws'].forEach(k=>ln('sz',k));ln('bc','lg',0xff9f0a);
+ Object.entries(N).forEach(([k,n])=>{if(!n[3])return;const d=document.createElement('div');d.className='nl';d.innerHTML=esc(n[3])+'<small>'+esc(n[4])+'</small>';labels.appendChild(d);nodeLbl.push({d,v:new THREE.Vector3(n[0],k==='bc'?2.3:1.6,n[2])})});
+ [['fwL','Firewall LAN'],['fwR','Firewall WAN']].forEach(([k,t])=>{const d=document.createElement('div');d.className='nl';d.textContent=t;labels.appendChild(d);nodeLbl.push({d,v:new THREE.Vector3(N[k][0],2.9,N[k][2]+1.6)})});
+ const ro=new ResizeObserver(size);ro.observe(stage);
+ requestAnimationFrame(loop);
+}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;if(!zoomed)rad=w<560?27:21;cam.updateProjectionMatrix()}
+function place(d,v){const p=v.clone().project(cam);d.style.left=(p.x+1)/2*stage.clientWidth+'px';d.style.top=(1-p.y)/2*stage.clientHeight+'px';d.style.display=p.z<1?'':'none'}
+let last=performance.now();
+function loop(now){
+ requestAnimationFrame(loop);
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!labOn)return;
+ cam.position.set(1+rad*Math.sin(phi)*Math.sin(theta),rad*Math.cos(phi),rad*Math.sin(phi)*Math.cos(theta));cam.lookAt(1,0,0);
+ walls.forEach(w=>{w.f=Math.max(0,w.f-dt*1.6);w.m.material.opacity=.42+w.f*.5;w.m.material.emissive.setHex(w.f>0.05?0xff3b30:0x5c1410)});
+ for(let i=pk.length-1;i>=0;i--){const p=pk[i];step(p,dt);if(p.gone){scene.remove(p.m);p.d.remove();pk.splice(i,1)}}
+ nodeLbl.forEach(l=>place(l.d,l.v));pk.forEach(p=>place(p.d,p.m.position));
+ ren.render(scene,cam);
+}
+const COL={ok:0x34c759,drop:0xff3b30,log:0xff9f0a};
+function send(path,label,fate,opt){
+ opt=opt||{};
+ if(!three){note(label+': '+(fate==='drop'?'verworfen'+(opt.why?' ('+opt.why+')':''):'zugestellt'),fate!=='drop');if(fate==='drop'&&!opt.nolog)logDrop(opt);if(fate==='ok'&&opt.then)setTimeout(opt.then,600);return}
+ const pts=path.map(k=>V(k,opt.y));const c=COL[fate];
+ const m=new THREE.Mesh(new THREE.SphereGeometry(fate==='log'?.2:.28,20,14),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.6,transparent:true}));
+ m.position.copy(pts[0]);scene.add(m);
+ const d=document.createElement('div');d.className='pl'+(fate==='drop'?' d':fate==='log'?' l':'');d.textContent=label;labels.appendChild(d);
+ pk.push({m,d,pts,i:0,s:0,fate,opt,label,sp:RM?60:(fate==='log'?6:4.2),dying:0});
+}
+function step(p,dt){
+ if(p.dying){p.dying+=dt;p.m.scale.setScalar(1+p.dying*4);p.m.material.opacity=Math.max(0,1-p.dying*2);p.d.style.opacity=Math.max(0,1-p.dying*1.2);if(p.dying>.9)p.gone=1;return}
+ let move=p.sp*dt;
+ while(move>0&&p.i<p.pts.length-1){const a=p.pts[p.i],b=p.pts[p.i+1],L=a.distanceTo(b),r=L-p.s;if(move<r){p.s+=move;move=0}else{move-=r;p.i++;p.s=0}}
+ if(p.i<p.pts.length-1){const a=p.pts[p.i],b=p.pts[p.i+1];p.m.position.lerpVectors(a,b,p.s/a.distanceTo(b))}
+ else{p.m.position.copy(p.pts[p.pts.length-1]);arrive(p)}
+}
+function arrive(p){
+ p.dying=.001;
+ if(p.fate==='drop'){const w=walls.find(w=>Math.abs(w.m.position.x-p.m.position.x)<1);if(w)w.f=1;
+  note(p.label+': verworfen'+(p.opt.why?' ('+p.opt.why+')':''),false);
+  if(!p.opt.nolog){logDrop(p.opt);setTimeout(()=>send(['bc','lg'],'Log','log',{y:.6}),150)}}
+ else if(p.fate==='ok'){note(p.label+': zugestellt',true);if(p.opt.then)setTimeout(p.opt.then,200)}
+}
+let tt;function note(s,ok){const t=$('toast');t.textContent=s;t.className='toast on'+(ok?' ok':'');clearTimeout(tt);tt=setTimeout(()=>t.className='toast'+(ok?' ok':''),2600)}
+const logEl=$('log');
+function hhmmss(){const d=new Date();return[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':')}
+function addLog(s){const e=logEl.querySelector('.e');if(e)e.remove();const d=document.createElement('div');d.textContent=hhmmss()+' '+s;logEl.prepend(d);while(logEl.children.length>40)logEl.lastChild.remove()}
+function logDrop(o){addLog('DROP '+(o.src?'src='+o.src+' ':'')+(o.dst?'dst='+o.dst+' ':'')+(o.pr?'proto='+o.pr+' ':'')+(o.port?o.port+' ':'')+'rule='+(o.rule||'default-deny'))}
+
+const IP={cl:'10.20.0.23',at:'10.20.0.66',bc:'10.30.0.1',tz:'10.40.1.5',of:'10.41.2.9',wb:'10.50.0.7',ws:'10.51.0.4'};
+const toLAN=s=>[s,'fwL'],toBC=s=>[s,'fwL','bc'],out=t=>['bc','fwR','sz',t],thru=(s,t)=>[s,'fwL','bc','fwR','sz',t];
+const SC={
+ a17397:{i:'Ein normales Paket geht zum offenen Fachdienst. Pakete mit Source-Route-Option versuchen, den Weg vorzugeben, und werden verworfen.',
+  b:[['Normales Paket zum Fachdienst','',()=>send(thru('cl','of'),'IPv4 TCP 443','ok')],
+     ['Paket mit LSRR-Option (Kundennetz)','d',()=>send(toLAN('at'),'LSRR via WANDA Smart','drop',{why:'Source Route Option',src:IP.at,dst:IP.of,pr:'TCP',port:'ipopt=LSRR',rule:'ip-options-drop'})],
+     ['Paket mit SSRR-Option (von außen)','d',()=>send(['ws','sz','fwR'],'SSRR','drop',{why:'Source Route Option',src:IP.ws,dst:IP.cl,pr:'TCP',port:'ipopt=SSRR',rule:'ip-options-drop'})]]},
+ a17405:{i:'IPv4 wird normal verarbeitet. IPv6 wird an beiden Seiten verworfen, auch Router Advertisements.',
+  b:[['IPv4-Paket zum Fachdienst','',()=>send(thru('cl','of'),'IPv4','ok')],
+     ['IPv6-Paket aus dem Kundennetz','d',()=>send(toLAN('cl'),'IPv6','drop',{why:'IPv6 wird verworfen',src:'fd00::23',dst:'fd00::1',pr:'IPv6'})],
+     ['IPv6 Router Advertisement','d',()=>send(toLAN('at'),'IPv6 RA','drop',{why:'IPv6 wird verworfen',src:'fe80::66',dst:'ff02::1',pr:'ICMPv6',port:'type=134'})],
+     ['IPv6-Paket aus WANDA Smart','d',()=>send(['ws','sz','fwR'],'IPv6','drop',{why:'IPv6 wird verworfen',src:'fd51::4',dst:'fd30::1',pr:'IPv6'})]],
+  x:'<div class="sm">Schnittstellen (Beispiel)</div><div class="rt">eth0 LAN  inet 10.30.0.1/24   inet6 —\neth1 WAN  inet 10.30.9.66/26  inet6 —</div>'},
+ a17406:{i:'Die Routen sind fest eingetragen. OSPF-Updates und BGP-Versuche werden verworfen, die Tabelle bleibt unverändert.',
+  b:[['Paket über statische Route','',()=>send(thru('cl','ws'),'IPv4 via SZZP','ok')],
+     ['OSPF-Update vom Fremdrouter','d',()=>send(toLAN('at'),'OSPF (Proto 89)','drop',{why:'kein dynamisches Routing',src:IP.at,dst:'224.0.0.5',pr:'OSPF'})],
+     ['BGP-Session von außen (TCP 179)','d',()=>send(['wb','sz','fwR'],'BGP TCP 179','drop',{why:'kein dynamisches Routing',src:IP.wb,dst:IP.bc,pr:'TCP',port:'dport=179'})]],
+  x:'<div class="sm">Routing-Tabelle (Beispiel, nur statisch)</div><div class="rt">Ziel              Next Hop  Herkunft\nNET_TI_ZENTRAL    SZZP      static\nNET_TI_OFFENE_FD  SZZP      static\nNET_WANDA_Basic   SZZP      static\nNET_WANDA_Smart   SZZP      static\nNET_CONSUMER      LAN-GW    static</div>'},
+ a17415:{i:'Der Basis-Consumer darf zentrale Dienste selbst ansprechen. Clients werden Richtung NET_TI_ZENTRAL gestoppt, zu offenen Fachdiensten per NAT weitergeleitet.',
+  b:[['Basis-Consumer → TI zentral (DNS)','',()=>send(out('tz'),'DNS vom Basis-Consumer','ok')],
+     ['Client → TI zentral direkt','d',()=>send(['cl','fwL','bc','fwR'],'Client → TI zentral','drop',{why:'nur der Basis-Consumer darf Absender sein',src:IP.cl,dst:IP.tz,pr:'UDP',port:'dport=53',rule:'no-forward-to-NET_TI_ZENTRAL'})],
+     ['Client → offener Fachdienst (A_17411-01)','',()=>send(thru('cl','of'),'per NAT weitergeleitet','ok')],
+     ['Client → WANDA Basic (A_21998-01)','',()=>send(thru('cl','wb'),'per NAT weitergeleitet','ok')]]},
+ a17417:{i:'Nur begründet freigegebener Verkehr passiert, alles andere wird still verworfen. Teste unten eigene Pakete.',
+  b:[['TCP 443 zum Basis-Consumer','',()=>send(toBC('cl'),'TCP 443','ok')],
+     ['TCP 23 (Telnet)','d',()=>send(toLAN('cl'),'TCP 23','drop',{why:'kein ICMP Unreachable zurück',src:IP.cl,dst:IP.bc,pr:'TCP',port:'dport=23'})],
+     ['ICMP Echo Request (ping)','',()=>send(toBC('cl'),'ICMP Typ 8','ok',{then:()=>send(['bc','fwL','cl'],'ICMP Typ 0','ok')})],
+     ['GRE-Tunnel (Protokoll 47)','d',()=>send(toLAN('at'),'GRE','drop',{why:'Protokoll nicht erlaubt',src:IP.at,dst:IP.bc,pr:'GRE'})]],
+  tester:1},
+ a17424:{i:'Jedes verworfene Paket und jede Regeländerung erzeugt einen Log-Eintrag. Broadcasts dürfen ausgenommen werden.',
+  b:[['Verworfenes Paket erzeugen','d',()=>send(toLAN('at'),'TCP 3389','drop',{why:'Default deny',src:IP.at,dst:IP.bc,pr:'TCP',port:'dport=3389'})],
+     ['Firewall-Regel ändern','l',()=>{addLog('CONFIG user=admin2 action=rule-add details="ACCEPT tcp 443 NET_CONSUMER→BC"');if(three)send(['bc','lg'],'Konfig-Änderung','log',{y:.6});note('Konfigurationsänderung protokolliert',true)}],
+     ['Broadcast (ohne Log erlaubt)','d',()=>send(toLAN('cl'),'Broadcast','drop',{why:'Broadcast, nicht protokolliert',nolog:1})]]}
+};
+const RULES=[{n:1,s:'cl',d:'bc',p:'TCP',v:'443',w:'Clientschnittstelle des Basis-Consumers'},{n:2,s:'bc',d:'tz',p:'UDP',v:'53',w:'DNS des Basis-Consumers'},{n:3,s:'cl',d:'of',p:'TCP',v:'443',w:'Weiterleitung zu offenen Fachdiensten'},{n:4,s:'cl',d:'ws',p:'TCP',v:'443',w:'Weiterleitung zu WANDA Smart'},{n:5,s:'cl',d:'wb',p:'TCP',v:'443',w:'Weiterleitung zu WANDA Basic'},{n:6,s:'*',d:'*',p:'ICMP',v:'8|0',w:'Echo Request/Reply'}];
+const NM={cl:'Client',at:'Fremdes Gerät',bc:'Basis-Consumer',tz:'TI zentral',of:'Offene Fachdienste',ws:'WANDA Smart'};
+function testerHTML(){const o=ks=>ks.map(k=>`<option value="${k}">${NM[k]}</option>`).join('');
+ return `<div class="sm">Regeltester (Beispiel-Regelwerk)</div><form class="tester" id="tf"><label>Quelle<select id="tS">${o(['cl','at','bc'])}</select></label><label>Ziel<select id="tD">${o(['bc','tz','of','ws'])}</select></label><label>Protokoll<select id="tP"><option>TCP</option><option>UDP</option><option>ICMP</option><option value="GRE">GRE (47)</option><option value="OSPF">OSPF (89)</option></select></label><label>Port / ICMP-Typ<input id="tV" value="443" inputmode="numeric"></label><button type="submit">Paket prüfen und senden</button><div class="verdict" id="tR">Wähle Werte und sende ein Paket.</div></form>`}
+function evalRule(s,d,p,v){for(const r of RULES){if((r.s==='*'||r.s===s)&&(r.d==='*'||r.d===d)&&r.p===p&&r.v.split('|').includes(String(v).trim()))return r}return null}
+function runTester(e){e.preventDefault();const s=$('tS').value,d=$('tD').value,p=$('tP').value,v=$('tV').value,R2=$('tR');
+ if(s==='bc'&&d==='bc'){R2.textContent='Quelle und Ziel sind gleich: lokaler Verkehr, keine Firewall-Entscheidung.';return}
+ const r=evalRule(s,d,p,v);const path=s==='bc'?out(d):d==='bc'?toBC(s):thru(s,d);
+ if(r){R2.textContent='ACCEPT durch Regel '+r.n+' ('+r.w+').';send(path,p+' '+v,'ok')}
+ else{const cut=s==='bc'?['bc','fwR']:toLAN(s);const known=['TCP','UDP','ICMP'].includes(p);
+  R2.textContent='DROP: keine Regel passt, Default deny greift'+(known?'':'; das Protokoll ist ohnehin nicht erlaubt')+(d==='tz'&&s!=='bc'?'; außerdem darf nur der Basis-Consumer nach NET_TI_ZENTRAL senden (A_17415-01)':'')+'. Es geht keine ICMP-Antwort zurück.';
+  send(cut,p+' '+v,'drop',{why:'Default deny',src:IP[s],dst:IP[d],pr:p,port:(p==='ICMP'?'type=':'dport=')+v})}}
+function setScenario(a){const s=SC[a.k];$('sI').textContent=s.i;
+ $('btns').innerHTML=s.b.map((b,i)=>`<button type="button" data-i="${i}"><i class="${b[1]}"></i>${esc(b[0])}</button>`).join('');
+ $('btns').onclick=e=>{const b=e.target.closest('button');if(b)s.b[+b.dataset.i][2]()};
+ $('extra').innerHTML=(s.x||'')+(s.tester?testerHTML():'');if(s.tester)$('tf').onsubmit=runTester}
+
+if(three){try{initScene()}catch(err){three=false}}
+if(!three)stage.insertAdjacentHTML('beforeend','<p class="nogl">Die 3D-Ansicht kann hier nicht starten. Die Buttons funktionieren trotzdem und melden das Ergebnis oben rechts.</p>');
+const ptr=new Map();let pd=0;
+stage.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);
+ if(ptr.size===1){theta-=(e.clientX-o[0])*.008;phi=Math.min(1.4,Math.max(.25,phi-(e.clientY-o[1])*.006))}
+ ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){rad=Math.min(40,Math.max(10,rad-(d-pd)*.05));zoomed=true}pd=d}});
+const up=e=>{ptr.delete(e.pointerId);pd=0};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomed=true;rad=Math.min(40,Math.max(10,rad+e.deltaY*.01))},{passive:false});
+
+function route(){let k=location.hash.slice(1);if(!R[k]){try{k=localStorage.getItem('bc-view')||''}catch(_){k=''}}show(R[k]?k:'start')}
+addEventListener('hashchange',()=>{route();main.focus({preventScroll:true});window.scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
